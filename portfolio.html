@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Open Doors Partners</title>
+<meta name="description" content="Open Doors Partners portfolio: the private companies building AI, compute and power, physical AI, frontier and security, and new financial rails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&display=swap">
+<style>
+/* Figma frame is 1440 wide with 60px side margins; sizes below scale from that */
+:root{
+  --mid:#09162D;--conv:#183159;--pblue:#73A8CA;--mist:#E8F4E9;--orange:#F47D20;--link:#265092;
+  --tile:#f1f2f5;--strip:#f4f9f6;
+  --sans:'Google Sans Flex',system-ui,sans-serif;
+  --g:clamp(20px,4.1667vw,60px);
+  --ease:cubic-bezier(.165,.84,.44,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#000;font-family:var(--sans);font-variation-settings:"GRAD" 0,"ROND" 0,"wdth" 100;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+h1,h2,h3,p{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* eyebrow: orange square + label */
+.eb{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:-.01em;color:var(--mid);text-transform:uppercase}
+.eb::before{content:"";width:16px;height:16px;background:var(--orange);flex:none}
+.eb.light{color:#fff}
+
+/* button: navy block, uppercase */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;min-width:143px;background:var(--mid);color:#fff;font-size:14px;line-height:1;text-transform:uppercase;transition:background .25s}
+.btn:hover{background:var(--conv)}
+.btn:focus-visible,.pill:focus-visible,.seg:focus-visible{outline:2px solid var(--pblue);outline-offset:3px}
+
+/* ---------- header ---------- */
+/* first three sections (header + hero, about, people) use an 80px side margin at 1440 (5.5556vw), 20px minimum */
+.hdr,.hero,.about,.tm,.pf{--g:clamp(20px,5.5556vw,80px)}
+/* header sits on the hero video (white), and scrolls away with it */
+.hdr{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;height:90px;padding:0 var(--g);background:transparent;color:#fff}
+.hdr-logo img{width:180px;height:auto}
+.nav{display:flex;gap:32px;margin-left:auto;font-size:16px;line-height:22.4px;color:#fff} /* links sit in the right corner */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+
+/* ---------- hero ---------- */
+.hero-v{position:relative;height:calc(100vh - 75px);height:calc(100svh - 75px);min-height:520px;overflow:hidden;background:var(--mid);color:#fff} /* video + logo strip = one screen */
+.hero-v::before{content:"";position:absolute;inset:0 0 auto 0;height:28%;z-index:1;background:linear-gradient(to bottom,rgba(9,22,45,.55),rgba(9,22,45,0));pointer-events:none}
+.hero-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-v::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,22,45,.7),rgba(9,22,45,0) 55%);pointer-events:none}
+.h1{max-width:931px;font-weight:400;font-size:clamp(38px,4.444vw,64px);line-height:1.2;letter-spacing:-.031em;text-wrap:balance}
+/* text on the video, in two phases that swap with the footage: A = heading + subtext, B = caption once the Earth rises */
+.hv-text{position:absolute;left:var(--g);right:var(--g);bottom:clamp(100px,13vh,140px);z-index:2}
+.hv-a{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,2vw,40px)}
+.hero-sub{flex:none;white-space:nowrap;font-size:clamp(14px,1.04vw,16px);line-height:1.5;color:rgba(255,255,255,.82);padding-bottom:.5em}
+.hv-b{position:absolute;left:0;bottom:0;max-width:600px;font-weight:300;font-size:clamp(28px,2.917vw,42px);line-height:1.2;letter-spacing:-.045em} /* Figma 571:70 */
+.hv-a,.hv-b{pointer-events:none}
+/* exit: words slide up and out; enter: they rise from below (su-pre resets them without animating) */
+.su-out .su-w>span{transform:translateY(-110%);transition-delay:calc(var(--li,0) * .05s)}
+.su-pre .su-w>span{transform:translateY(110%)!important;transition:none!important}
+/* progress lines: four chapters of the video; the active one names the industry shown in the logo strip */
+.plines{position:absolute;left:var(--g);right:var(--g);bottom:clamp(20px,2.4vw,34px);z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg{all:unset;cursor:pointer;display:block;padding-top:0}
+.seg .trk{display:block;position:relative;height:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.seg .fill{position:absolute;inset:0;background:rgba(255,255,255,.85);transform:scaleX(0);transform-origin:left}
+.seg .lbl{display:block;margin-top:15px;font-weight:300;font-size:16px;color:rgba(255,255,255,.35);transition:color .4s}
+.seg[aria-current="true"] .lbl,.seg:hover .lbl{color:rgba(255,255,255,.95)}
+
+/* logo strip: shows the companies in the active industry */
+#strip{position:relative;height:75px;background:var(--strip);overflow:hidden}
+.lg-set{position:absolute;inset:0;display:flex;align-items:center;gap:clamp(36px,6.1vw,88px);padding:0 var(--g);list-style:none;margin:0}
+.lg-set li{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i)*60ms)}
+.lg-set.on li{opacity:1;transform:none;transition-delay:calc(var(--i)*70ms + 200ms)}
+.lg-set img{height:var(--h);width:auto}
+.wm{font-weight:600;font-size:19px;letter-spacing:-.02em;color:#000;opacity:.88}  /* text stand-in where we have no logo file */
+.strip-tag{position:absolute;right:var(--g);top:50%;transform:translateY(-50%);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(9,22,45,.45)}
+
+/* ---------- about ---------- */
+/* text sits high, the photo low and larger, so the screen reads as a diagonal rather than a gap */
+.about{padding:clamp(56px,7.6vw,110px) var(--g) clamp(28px,2.9vw,42px)} /* Figma 117:9352: ~110px under the strip, ~72px from the credentials line to the cards */
+/* one striped band runs behind About and the founders: light at the top, blue behind the cards, white at the bottom */
+.ab-band{position:relative;isolation:isolate;overflow:hidden;background:url(img/v7/people-bg.jpg) no-repeat 50% 0/max(198.3%,1100px) 1540px}
+/* text column runs the full row height so the button can sit on the photo's bottom edge */
+.about-txt{display:flex;flex-direction:column;align-items:center;text-align:center}
+.about .eb{justify-content:center}
+.about h2{margin-top:10px;font-weight:400;font-size:clamp(32px,3.9vw,56px);line-height:.98;letter-spacing:-.0185em;color:#000}
+.about em{font-style:normal;color:var(--link)}
+.about .creds{margin-top:clamp(36px,4.9vw,70px);font-size:clamp(13px,1.04vw,15px);letter-spacing:.01em;color:var(--mid)}
+
+/* ---------- team ---------- */
+/* light band behind the team (Figma 571:870): image is twice the frame width, centred, starting 83px above the section */
+.tm{position:relative;color:#000;padding:30px var(--g) clamp(120px,16.4vw,236px)}
+.tm-in{margin:0;display:flex;flex-direction:column;align-items:center;gap:80px}
+.sec-head{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.tm h2{max-width:782px;font-weight:300;font-size:clamp(34px,3.75vw,54px);line-height:1;letter-spacing:-.0185em}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4.44vw,64px);width:100%;max-width:1196px;margin:0 auto}
+/* founder hover, two steps: (1) the white bar sweeps right and the mark's blocks stretch to full height until the bar is solid,
+   (2) the solid bar rises over the photo and the bio fades in. Leaving plays it backwards. */
+@property --cut{syntax:'<length>';inherits:false;initial-value:0px}
+@property --blk{syntax:'<percentage>';inherits:false;initial-value:33.4%}
+.tm-card{--bh:clamp(72px,6.6vw,95px);position:relative;display:flex;flex-direction:column;outline:none}
+.tm-ph{position:relative;aspect-ratio:566/446;overflow:hidden;background:linear-gradient(to bottom,#8DB4D2 0%,#C3D9E8 55%,#EEF4F6 100%)} /* soft sky behind the cut-out */
+.tm-ph .rv{position:absolute;inset:0}
+.tm-bar{--w:linear-gradient(#fff,#fff);--cut:calc(var(--bh)*.81);--blk:33.4%;position:relative;height:var(--bh);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 clamp(14px,1.4vw,20px);color:#111;
+  /* white bar that turns into the ODP mark at its right end: the mark's blocks are white, its gaps let the band show through (Figma DEC 9) */
+  background:
+    var(--w) left top/calc(100% - var(--cut)) 100% no-repeat,
+    var(--w) right calc(var(--bh)*.5136) top/calc(var(--bh)*.2042) 100% no-repeat,
+    var(--w) right calc(var(--bh)*.2105) top/calc(var(--bh)*.2042) var(--blk) no-repeat,
+    var(--w) right calc(var(--bh)*.2105) bottom/calc(var(--bh)*.2042) var(--blk) no-repeat,
+    var(--w) right 0 center/calc(var(--bh)*.2105) var(--blk) no-repeat;
+  --io:cubic-bezier(.65,0,.35,1);transition:--cut .34s var(--io) .28s,--blk .24s var(--io) .38s}
+.tm-card:hover .tm-bar,.tm-card:focus-within .tm-bar{--cut:0px;--blk:100%;transition:--cut .36s var(--io),--blk .24s var(--io)}
+/* hover / focus: the card turns into a white panel with the bio and a read-more link */
+.tm-hover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:clamp(20px,2.2vw,32px);background:#fff;
+  clip-path:inset(calc(100% - var(--bh)) 0 0 0);opacity:0;visibility:hidden;
+  transition:clip-path .3s cubic-bezier(.65,0,.35,1),opacity 0s linear .3s,visibility 0s linear .3s}
+.tm-card:hover .tm-hover,.tm-card:focus-within .tm-hover{clip-path:inset(0 0 0 0);opacity:1;visibility:visible;
+  transition:clip-path .38s cubic-bezier(.65,0,.35,1) .34s,opacity 0s linear .34s,visibility 0s linear .34s}
+.tm-hover>*{opacity:0;transform:translateY(8px);transition:opacity .12s,transform .12s}
+.tm-card:hover .tm-hover>*,.tm-card:focus-within .tm-hover>*{opacity:1;transform:none;transition:opacity .3s var(--ease) .62s,transform .35s var(--ease) .62s}
+.tm-hover h3{font-weight:500;font-size:clamp(20px,1.67vw,24px);line-height:1.2;color:#111}
+.tm-hover .role{margin-top:6px;font-size:12px;letter-spacing:.02em;color:#6b6b66}
+.tm-hover p{margin-top:clamp(18px,2.2vw,32px);max-width:30ch;font-size:clamp(15px,1.2vw,17px);line-height:1.5;color:#222}
+.tm-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.tm-hover .btn{min-width:0;height:40px;padding:0 20px;font-size:12px}
+.tm-hover .mk{display:block;width:22px;height:auto;fill:var(--mid)}
+@media (prefers-reduced-motion:reduce){.tm-hover{clip-path:none!important}}
+.tm-bar h3{font-weight:400;font-size:clamp(18px,1.67vw,24px);line-height:1.2}
+.tm-bar span{font-weight:300;font-size:12px;letter-spacing:.02em;color:#3a3f48}
+.tm-card p{max-width:60ch;font-weight:300;font-size:18px;line-height:22.25px;color:#121212}
+
+/* ---------- portfolio ---------- */
+.pf{position:relative;z-index:1;padding:104px var(--g) 108px} /* sits above the people band, which runs on past its own section */
+.pf h2{font-weight:400;font-size:clamp(34px,3.75vw,54px);letter-spacing:-.0185em;color:#000}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:clamp(32px,4.2vw,60px) 0 clamp(40px,4.9vw,70px)}
+.pill{all:unset;cursor:pointer;padding:10px 16px;min-width:47px;text-align:center;border:1px solid var(--mid);border-radius:100px;font-size:16px;letter-spacing:-.01em;color:var(--mid);transition:background .25s,color .25s}
+.pill:hover{background:rgba(9,22,45,.06)}
+.pill[aria-pressed="true"]{background:var(--mid);color:#fff}
+.pf-body{display:grid;grid-template-columns:minmax(0,966fr) minmax(0,333fr);gap:clamp(16px,1.8vw,26px)} /* full width between the 32px margins; tiles widen with it */
+.pf-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:16px;list-style:none;margin:0;padding:0}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;min-height:113px;background:var(--tile);transition:opacity .4s,background .3s;outline:none}
+.tile img{height:var(--h);width:auto;max-width:72%;object-fit:contain;transition:transform .5s var(--ease)}
+.tile .wm{font-size:clamp(15px,1.25vw,18px);font-weight:600;letter-spacing:-.01em;text-align:center;padding:0 10px}
+.tile.empty{pointer-events:none}
+/* official files drawn for dark backgrounds: Foundation and the white wordmarks go dark, Atoms' tan is deepened for contrast */
+.tile img.inv{filter:invert(1)}
+.tile img.ink{filter:brightness(0)}
+.tile img.deep{filter:brightness(.62) saturate(1.2)}
+.tile:hover,.tile:focus-within{z-index:5;background:#fff;box-shadow:0 0 0 1px var(--mid),0 14px 30px -14px rgba(9,22,45,.35)}
+/* while one tile is hovered, the rest step back */
+.pf-grid:has(.tile:not(.more):not(.dim):hover) .tile:not(:hover),
+.pf-grid:has(.tile:not(.more):not(.dim):focus-within) .tile:not(:focus-within){opacity:.32}
+/* while a sector filter is on, faded tiles stay inert: no highlight, no card */
+.tile.dim:hover,.tile.dim:focus-within{z-index:auto;background:var(--tile);box-shadow:none}
+.tile.dim .pc{display:none}
+/* hover card: small black mark + name + sector, wireframe line, read-more link */
+.pc{position:absolute;top:calc(100% + 10px);left:0;width:max(100%,340px);background:#fff;border:1px solid #e3e3e0;box-shadow:0 18px 40px -12px rgba(9,22,45,.22);
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:top left;transition:opacity .28s var(--ease),transform .35s var(--ease),visibility 0s linear .35s;text-align:left;cursor:default}
+.pf-grid .tile:nth-child(6n) .pc,.pf-grid .tile:nth-child(6n-1) .pc{left:auto;right:0;transform-origin:top right}
+.pc::before{content:"";position:absolute;left:0;right:0;top:-11px;height:11px} /* hover bridge between tile and card */
+/* bottom row (tiles 9–12): the card opens above the logo instead */
+.pf-grid .tile:nth-child(n+19) .pc{top:auto;bottom:calc(100% + 10px);transform:translateY(-8px) scale(.98);transform-origin:bottom left}
+.pf-grid .tile:nth-child(n+23) .pc{transform-origin:bottom right}
+.pf-grid .tile:nth-child(n+19) .pc::before{top:auto;bottom:-11px}
+.pf-grid .tile:nth-child(n+19):hover .pc,.pf-grid .tile:nth-child(n+19):focus-within .pc{transform:none}
+.tile:hover .pc,.tile:focus-within .pc{opacity:1;visibility:visible;transform:none;transition:opacity .28s var(--ease),transform .35s var(--ease),visibility 0s}
+.pc-h{display:flex;align-items:center;gap:14px;padding:22px 24px;border-bottom:1px solid #e6e6e3}
+.pc-h .mk{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.pc-h .mk img{max-width:30px;max-height:28px;width:auto;height:auto;filter:brightness(0)}
+.pc-h .mk b{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-size:15px;font-weight:600}
+.pc-h strong{font-weight:400;font-size:21px;letter-spacing:-.01em;color:#111}
+.pc-h .ps{margin-left:auto;font-size:14px;color:#6b6b66;text-align:right}
+.pc p{padding:18px 24px 20px;font-size:15px;line-height:1.5;color:#222}
+.pc a{display:flex;align-items:center;gap:10px;padding:18px 24px;border-top:1px solid #e6e6e3;font-size:16px;color:#111;transition:background .2s}
+.pc a svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.pc a:hover{background:#f6f6f4}
+.pc a:hover svg{transform:translateX(3px)}
+.tile.dim,.tile.dim.su-in{opacity:.28}
+.tile.more{background:transparent;border:1px solid rgba(9,22,45,.18);font-size:15px;color:var(--mid);gap:8px}
+.tile.more:hover{background:var(--mid);color:#fff}
+.pf-side{position:relative;min-height:300px;overflow:hidden;background:var(--mid)} /* stretches to the grid's four rows */
+/* side reel: frames of the selected industry cross-fade with a slow push-in, like a looping GIF.
+   A frame can also be an .mp4 — it then plays as a muted loop */
+.pf-side .fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity .9s var(--ease),transform 3.6s linear}
+.pf-side .fr.on{opacity:1;transform:scale(1)}
+
+/* ---------- sectors ---------- */
+.sx{position:relative;padding:110px 0 32px;overflow:hidden}
+.sx-bg{position:absolute;left:0;right:0;top:295px;bottom:30px;background:linear-gradient(17.06deg,#73A8CA 0%,#183159 100%)}
+.sx-intro{position:relative;z-index:2;width:44.75%;min-width:min(100%,460px);min-height:411px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:40px var(--g);background:var(--mist)}
+.sx-intro h2{max-width:440px;font-weight:300;font-size:clamp(38px,3.75vw,54px);line-height:1.13;letter-spacing:-.0385em}
+.sx-intro .sub{font-size:20px;letter-spacing:.05em;margin:12px 0 30px}
+.sx-intro .btn{align-self:flex-start}
+.sx-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);margin-top:-97px}
+.sx-grid>*{aspect-ratio:289/400;min-height:300px}
+.sx-img{position:relative}
+.sx-img .rv{position:absolute;inset:0}
+.sx-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff;background:rgba(21,45,83,.71);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sx-card .no{position:absolute;left:16px;top:21%;font-weight:300;font-size:clamp(48px,5.36vw,77px);line-height:1;color:rgba(250,250,250,.19)}
+.sx-card h3{position:absolute;left:23px;right:16px;top:44%;font-weight:400;font-size:clamp(26px,2.917vw,42px);line-height:1}
+.sx-card p{font-weight:200;font-size:18px;line-height:24px}
+/* hover: a Perspective Blue field rises from the bottom, number brightens, title and line lift, arrow slides in */
+.sx-card{overflow:hidden;cursor:pointer;transition:border-color .4s}
+.sx-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#73A8CA 0%,rgba(115,168,202,.55) 45%,rgba(24,49,89,0) 100%);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.sx-card{isolation:isolate}
+.sx-card .no,.sx-card h3,.sx-card p{transition:transform .5s var(--ease),color .4s}
+.sx-card p::after{content:"→";display:inline-block;margin-left:8px;font-weight:300;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .45s var(--ease)}
+.sx-card:hover{border-color:rgba(255,255,255,.35)}
+.sx-card:hover::before{transform:scaleY(1)}
+.sx-card:hover .no{color:rgba(255,255,255,.55);transform:translateY(-8px)}
+.sx-card:hover h3{transform:translateY(-8px)}
+.sx-card:hover p{transform:translateY(-4px)}
+.sx-card:hover p::after{opacity:1;transform:none}
+
+/* ---------- insights ---------- */
+.ins{padding:92px var(--g) 140px}
+.ins-in{max-width:1327px;margin:0 auto}
+.ins-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:10px;margin-bottom:80px}
+.ins-head>div{display:flex;flex-direction:column;gap:10px}
+.ins h2{font-weight:400;font-size:clamp(34px,3.75vw,54px);letter-spacing:-.0185em}
+.ins-grid{display:grid;grid-template-columns:617fr 321fr 321fr;gap:34px;align-items:start}
+.art{display:flex;flex-direction:column;gap:12px}
+.art-ph{position:relative;overflow:hidden;aspect-ratio:293/218}
+.art.big .art-ph{aspect-ratio:617/348}
+.art-ph .rv{position:absolute;inset:0}
+.tag{z-index:1}
+.tag{position:absolute;left:12px;top:14px;padding:4px 12px;background:#fff;font-size:12px;line-height:1.2;color:#161616}
+.art h3{font-weight:400;font-size:19px;line-height:1.2;color:#090908}
+.art time{display:block;margin-top:-7px;font-size:12px;color:#665e52}
+
+/* ---------- footer ---------- */
+.ft{background:#000;color:#fff;padding:64px 80px 120px}
+.ft-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.25)}
+.ft-logo img{width:165px;height:auto;margin-top:22px}
+.ft-right{display:flex;gap:0;align-items:flex-start}
+.ft-nav,.ft-legal{list-style:none;margin:0;padding:0}
+.ft-nav{display:flex;flex-direction:column;gap:24px;font-size:16px;width:183px}
+.ft-legal{display:flex;flex-direction:column;gap:20px;font-size:14px;color:rgba(255,255,255,.7);width:211px}
+.ft-nav a:hover,.ft-legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ft-contact{display:inline-flex;align-items:center;justify-content:center;width:117px;height:49px;background:#eee;color:#000;font-size:16px;transition:background .25s}
+.ft-contact:hover{background:#fff}
+.ft-disc{padding-top:32px}
+.ft-disc h2{font-weight:400;font-size:14px;letter-spacing:.06em;margin-bottom:20px}
+.ft-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ft-cols ol{margin:0;padding-left:26px;font-size:14px;line-height:21px;color:rgba(255,255,255,.78)}
+.ft-cols li{padding-left:4px}
+.ft-cols li+li{margin-top:14px}
+
+/* ---------- motion (from v6) ---------- */
+/* text slides up line by line from a mask when it scrolls into view */
+.su-w{display:inline-block;vertical-align:top;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em} /* each word masked; text wraps naturally */
+.su-w>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease) calc(var(--td,0s) + var(--li,0) * .08s)}
+.su-in .su-w>span{transform:none}
+/* images arrive with the ODP Shift: three horizontal thirds drawn in from the left, middle third leading,
+   first as a Perspective Blue block, then the photo wipes over it */
+.rv{position:relative;overflow:hidden;width:100%;height:100%}
+.rv-in{position:absolute;inset:0;transition:transform 1.2s var(--ease)}
+.rv .strip{position:absolute;left:0;right:0;height:calc(33.34% + 1px);overflow:hidden}
+.rv .strip:nth-child(2){top:33.33%}.rv .strip:nth-child(3){top:66.66%}
+.rv .strip b{position:absolute;inset:0;background:var(--pblue);clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ease) calc(var(--d,0s) + var(--sd,0s))}
+.rv .strip img{position:absolute;left:0;width:100%;height:300%;object-fit:cover;object-position:var(--op,50% 50%);clip-path:inset(0 100% 0 0);transform:scale(1.08);transform-origin:left center;
+  transition:clip-path .9s var(--ease) calc(var(--d,0s) + var(--sd,0s) + .22s),transform 1.6s var(--ease) calc(var(--d,0s) + var(--sd,0s) + .22s)}
+.rv .strip:nth-child(1) img{top:0}.rv .strip:nth-child(2) img{top:-100%}.rv .strip:nth-child(3) img{top:-200%}
+.rv .strip:nth-child(1),.rv .strip:nth-child(3){--sd:.1s}
+.rv.in .strip b,.rv.in .strip img{clip-path:inset(0 0 0 0)}
+.rv.in .strip b{opacity:0;transition:clip-path .7s var(--ease) calc(var(--d,0s) + var(--sd,0s)),opacity 0s linear calc(var(--d,0s) + 1.6s)}
+.rv.in .strip img{transform:none}
+/* hover zoom acts on the whole photo */
+.sx-img:hover .rv-in,.art:hover .rv-in{transform:scale(1.04)}
+/* logo strip, tiles, buttons and pills fade up */
+.fu{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) var(--td,0s),transform .8s var(--ease) var(--td,0s)}
+.fu.su-in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+/* hero subtext stacks under the heading before the two would squeeze it to three lines */
+@media (max-width:1300px){
+  .hv-a{flex-direction:column;align-items:flex-start;gap:18px}
+  .hero-sub{flex:none;max-width:520px;padding-bottom:0;white-space:normal}
+}
+@media (max-width:1100px){
+  .pf-body{grid-template-columns:1fr}
+  .pf-side{display:none}
+  .sx-grid{grid-template-columns:repeat(2,1fr);margin-top:0}
+  .sx-grid>*{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
+  .sx-bg{top:420px}
+  .sx-intro{width:100%}
+  .ins-grid{grid-template-columns:1fr 1fr}
+  .art.big{grid-column:1/-1}
+  .ft{padding:56px var(--g) 80px}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .hdr-logo img{width:150px}
+  .pf-grid{grid-template-columns:repeat(2,1fr)}
+  .pc,.pf-grid .tile:nth-child(6n) .pc,.pf-grid .tile:nth-child(6n-1) .pc{width:auto;left:0;right:0}
+  .pf-grid .tile:nth-child(n+19):not(:nth-child(n+23)) .pc{top:calc(100% + 10px);bottom:auto;transform-origin:top left}
+  .pf-grid .tile:nth-child(n+19):not(:nth-child(n+23)) .pc::before{top:-11px;bottom:auto}
+  .pc-h{padding:16px}.pc p{padding:14px 16px;font-size:15px}.pc a{padding:14px 16px}
+  .tm-grid{grid-template-columns:1fr;gap:48px}
+  .seg .lbl{font-size:13px}
+  #strip{height:64px}
+  .hero-v{height:calc(100vh - 64px);height:calc(100svh - 64px)}
+  .lg-set{gap:28px}
+  .lg-set img{height:calc(var(--h)*.8)}
+  .about{min-height:0}
+  .strip-tag{display:none}
+  .ft-top{flex-direction:column}
+  .ft-right{flex-wrap:wrap;gap:32px}
+  .ft-cols{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:560px){
+  .sx-grid{grid-template-columns:1fr}
+  .ins-grid{grid-template-columns:1fr}
+  .ins-head{flex-direction:column;align-items:flex-start;margin-bottom:40px}
+  .lg-set{overflow-x:auto;scrollbar-width:none}
+  .lg-set::-webkit-scrollbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+  .su-w>span,.fu{transform:none!important;opacity:1!important}
+  .rv .strip b{display:none}.rv .strip img{clip-path:none!important;transform:none!important}
+}
+
+
+/* ================= PORTFOLIO V2 (Figma frame 180:13508) ================= */
+.pf2,body .hdr{--g:clamp(20px,5.5556vw,80px)}
+body .hdr,body .hdr .nav{color:var(--mid)}  /* light hero, so the header turns dark */
+.hdr .nav a.on::after{transform:scaleX(1)}
+
+/* 1 hero: the founders band (ribbed blue light) behind a centred title */
+.v2-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:clamp(440px,41.5vw,600px);padding:110px var(--g) 60px;box-sizing:border-box;
+  background:#fff url(img/v7/people-bg.jpg) no-repeat 50% 42%/max(198.3%,1100px) 190%}
+.v2-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to top,#fff,rgba(255,255,255,0));pointer-events:none}
+.v2-hero>*{position:relative;z-index:1}
+.v2-hero h1{font-weight:400;font-size:clamp(44px,4.45vw,64px);line-height:1.05;letter-spacing:-.035em;color:#000}
+.v2-hero .sub{margin-top:clamp(14px,1.4vw,20px);font-size:clamp(16px,1.25vw,18px);line-height:1.35;color:#1d2430}
+
+/* 2 filter bar: sector pills left, search right; sticks under the top while scrolling */
+.v2-bar{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.v2-bar .in{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1220px;margin:0 auto;padding:14px var(--g);box-sizing:content-box}
+.v2-tabs{display:flex;gap:10px;padding:4px 5px;margin:-4px -5px;overflow-x:auto;scrollbar-width:none}
+.v2-tabs::-webkit-scrollbar{display:none}
+.v2-tabs .pill{flex:none}
+.v2-search{flex:none;display:flex;align-items:center;gap:10px;width:clamp(190px,16vw,240px);height:42px;padding:0 16px;box-sizing:border-box;background:#fff;border:1px solid #C9CED6;border-radius:100px;transition:border-color .25s}
+.v2-search:hover,.v2-search:focus-within{border-color:var(--mid)}
+.v2-search:focus-within{outline:2px solid var(--pblue);outline-offset:3px}
+.v2-search svg{width:16px;height:16px;flex:none;stroke:#55595f;fill:none;stroke-width:1.6}
+.v2-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#000}
+.v2-search input::placeholder{color:#8a8f96}
+
+/* 3 grid: three columns, generous gutters; each company = logo, one line, picture */
+.v2-list{padding:clamp(40px,4.4vw,64px) var(--g) clamp(96px,9vw,130px)}
+.v2-status{max-width:1220px;margin:0 auto clamp(28px,2.8vw,40px);font-size:13px;color:#55595f;min-height:1em}
+.v2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,8.3vw,120px);row-gap:0;max-width:1220px;margin:0 auto;padding:0;list-style:none}
+.v2c{display:grid;grid-template-rows:auto 1fr auto;scroll-margin-top:120px}
+@supports (grid-template-rows:subgrid){.v2c{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}} /* pictures in a row line up even when one description runs longer */
+.v2c[hidden]{display:none}
+.v2c{padding-bottom:clamp(56px,6.9vw,100px)}
+.v2c .lg{height:44px;display:flex;align-items:center}
+.v2c .lg img{display:block;width:auto;height:calc(var(--h) * 1.25px);max-height:44px;max-width:70%;object-fit:contain;object-position:left center}
+.v2c .lg img.inv{filter:invert(1)}.v2c .lg img.ink{filter:brightness(0)}.v2c .lg img.deep{filter:brightness(.62) saturate(1.2)}
+.v2c .lg .wm{font-weight:600;font-size:26px;letter-spacing:-.02em;color:#000}
+.v2c p{margin-top:clamp(14px,1.4vw,20px);font-size:clamp(14px,1.04vw,15px);line-height:1.5;color:#4b5058}
+.v2c .cat{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.v2c .cat::before{content:"";width:7px;height:7px;background:var(--dot,var(--orange))}
+.v2c .ph{position:relative;margin-top:clamp(18px,1.7vw,24px);aspect-ratio:127/100;overflow:hidden;background:#0d1626}
+.v2c .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.001);transition:transform 1.1s var(--ease),filter .6s}
+.v2c:hover .ph img{transform:scale(1.06)}
+.v2c .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,10,24,.35),transparent 45%);opacity:0;transition:opacity .5s}
+.v2c:hover .ph::after{opacity:1}
+.v2c.flash .ph{outline:2px solid var(--pblue);outline-offset:4px}
+.v2c[data-cat="Compute and Power"]{--dot:#F47D20}
+.v2c[data-cat="Intelligence"]{--dot:#73A8CA}
+.v2c[data-cat="Physical AI"]{--dot:#6FA884}
+.v2c[data-cat="Frontier and Security"]{--dot:#183159}
+.v2c[data-cat="New Financial Rails"]{--dot:#8278B4}
+.v2-empty{max-width:1220px;margin:40px auto 0;font-size:16px;color:#55595f;text-align:center}
+
+@media (max-width:980px){.v2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .v2-bar .in{flex-direction:column;align-items:stretch;gap:10px}
+  .v2-search{width:auto;order:-1}
+  .v2-grid{grid-template-columns:minmax(0,1fr)}
+  .v2-hero{background-size:1100px 190%}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a href="index.html" class="hdr-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup-ink.svg" alt="Open Doors Partners"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="firm.html">The Firm</a>
+    <!-- <a href="index.html#sectors">The Future</a> hidden from the nav 2026-12-11 -->
+    <a href="portfolio.html" class="on" aria-current="page">Portfolio</a>
+    <a href="insights.html">Insights</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top" class="pf2">
+<section class="v2-hero" aria-labelledby="v2-h1">
+  <h1 id="v2-h1" data-su style="--td:.15s">Our Portfolio</h1>
+  <p class="sub" data-su style="--td:.35s">The sectors shaping the next century,<br>and the companies building them now.</p>
+</section>
+
+<div class="v2-bar" id="vBar"><div class="in">
+  <div class="v2-tabs" id="vTabs" role="group" aria-label="Filter by sector"></div>
+  <!-- search box removed 2026-12-11 -->
+</div></div>
+
+<section class="v2-list" id="companies" aria-labelledby="v2-list-h">
+  <h2 id="v2-list-h" class="sr-only">Portfolio companies</h2>
+  <p class="v2-status" id="vStatus" aria-live="polite"></p>
+  <ul class="v2-grid" id="vGrid"></ul>
+  <p class="v2-empty" id="vEmpty" hidden>No companies match. Try another name or sector.</p>
+</section>
+</main>
+
+<footer class="ft" id="contact">
+  <div class="ft-top">
+    <a href="index.html" class="ft-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a>
+    <div class="ft-right">
+      <nav aria-label="Footer"><ul class="ft-nav"><li><a href="index.html">Home</a></li><li><a href="firm.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#sectors">Sectors</a></li><li><a href="insights.html">Insights</a></li></ul></nav>
+      <ul class="ft-legal" aria-label="Legal"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#disclosures">Disclosures</a></li></ul>
+      <a href="contact.html" class="ft-contact">Contact</a>
+    </div>
+  </div>
+  <section class="ft-disc" id="disclosures" aria-labelledby="disc-h">
+    <h2 id="disc-h">Important Disclosures</h2>
+    <div class="ft-cols fu">
+      <ol>
+        <li>Accredited investors only – Open Doors Partners accepts capital only from accredited investors as defined by U.S. SEC regulations. If unsure of status, consult a licensed adviser.</li>
+        <li>Rule 506(b) / no public solicitation – Offerings are private placements under Rule 506(b) of Regulation D, exempt from registration and not subject to public solicitation.</li>
+        <li>No offer to sell – This material is not an offer to sell or a solicitation to buy securities. Any offer is made only through a Private Placement Memorandum or similar definitive offering documents, which govern in all respects.</li>
+        <li>Investment risks – Private securities involve a high degree of risk, including loss of the entire investment; illiquidity and no public market; long holding periods with no certainty of exit; transfer restrictions; lack of diversification; reliance on portfolio-company management; dilution; and regulatory, competitive and market risks. Past performance is not a guarantee of future results.</li>
+        <li>Not financial advice – This content is not legal, financial or tax advice and should not be considered impartial investment advice given in a fiduciary capacity. Consult independent professionals before investing.</li>
+      </ol>
+      <ol start="6">
+        <li>SPV structure – Investments are structured through deal-specific Special Purpose Vehicles under a Delaware entity; each SPV invests in a single portfolio company on deal-specific terms.</li>
+        <li>IRA investments – Self-Directed IRA participation is subject to custodian eligibility and tax treatment; investors should confirm both with their adviser or custodian.</li>
+        <li>Forward-looking statements – Statements about potential returns or market opportunity are based on current expectations and assumptions subject to risks and uncertainties; actual results may differ materially. Potential-return scenarios are hypothetical and not guarantees.</li>
+        <li>No obligation to update – Information is as of the date indicated and may change without notice. Open Doors Partners assumes no obligation to update, revise or supplement it for later events or circumstances.</li>
+        <li>Adviser status – Open Doors Partners LLC is an investment adviser operating as an exempt reporting adviser. It files reports with the SEC as an exempt reporting adviser and is not registered as an investment adviser with the SEC.</li>
+      </ol>
+    </div>
+  </section>
+  <span class="ft-mark" aria-hidden="true">OPEN DOORS</span>
+</footer>
+
+<script>
+(function(){
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  var CO=[
+    // client copy (2026-12-10): 24 companies in five categories, in their order. logo null = no logo file yet → name set as a wordmark
+    ['Valar Atomics','valar-ink',22,30,'Compute and Power','Builds small gas-cooled nuclear reactors designed to sit beside the data centers and factories they power.'],
+    ['Crusoe','crusoe',22,30,'Compute and Power','Develops, builds and runs large AI data center campuses, sourcing the power itself and selling computing from them.'],
+    ['Cerebras','cerebras',32,44,'Compute and Power','Makes AI processors the size of a whole silicon wafer and sells fast inference on them, mostly as a cloud service.'],
+    ['Lambda','lambda-ink',22,30,'Compute and Power','Rents Nvidia GPU computing to AI developers and labs from data centers it operates.'],
+    ['Databricks','databricks',19,26,'Intelligence','Sells the cloud platform where companies store and analyse their data and build AI applications and agents on it.'],
+    ['Anthropic','new/anthropic.svg',0,12,'Intelligence','Makes Claude, the AI that engineers pick up first and businesses then roll out across their teams, buying it directly or through the cloud they already use.'],
+    ['OpenAI','openai',22,30,'Intelligence','Makes ChatGPT and the GPT models behind it, sold to consumers by subscription and to businesses by seat and by usage.'],
+    ['Perplexity','perplexity',24,33,'Intelligence','Runs an AI answer engine with cited sources, the Comet browser, and Computer, an agent that carries out research and tasks.'],
+    ['Replit','new/replit.svg',0,26,'Intelligence','Lets anyone build, host and run software in a browser by describing it to an AI agent.'],
+    ['Higgsfield','new/higgsfield.svg',0,20,'Intelligence','Runs a subscription platform where brands and agencies make video and images using many AI models in one place.'],
+    ['Mercor','new/mercor.svg',0,22,'Intelligence','Runs an AI-screened network of experts across 300+ fields who produce and grade the hardest training data for the leading AI labs.'],
+    ['ZaiNar','new/zainar.png',0,24,'Physical AI','Makes software that lets existing 5G and Wi-Fi networks locate people and machines to under a meter, indoors and out.'],
+    ['Prometheus','new/prometheus.svg',0,12,'Physical AI','Builds AI that designs and simulates physical products before they are made, co-led by Jeff Bezos and Vik Bajaj.'],
+    ['Atoms','new/atoms.svg',0,14,'Physical AI','Builds automation for mining, food and transport, starting with software that drives the haul trucks a site already owns.','deep'],
+    ['Apptronik','new/apptronik.svg',0,9,'Physical AI','Builds Apollo, a humanoid robot for warehouses and factories, and works with Google DeepMind on the AI that runs it.'],
+    ['Foundation Robotics','new/foundation.png',0,34,'Physical AI','Builds the Phantom humanoid robot for heavy industrial and defense work.','inv'],
+    ['SpaceX','spacex',13,18,'Frontier and Security','Launches reusable rockets, runs the Starlink satellite network and builds AI, with each business drawing on the others.'],
+    ['Impulse Space','new/impulse.svg',0,15,'Frontier and Security','Builds space vehicles that carry satellites from where a rocket drops them to the higher orbits where they work.','ink'],
+    ['Astranis','new/astranis.svg',0,17,'Frontier and Security','Builds and operates small satellites in geostationary orbit, each one dedicated to a single customer or country.','ink'],
+    ['Anduril','anduril',15,22,'Frontier and Security','Builds autonomous aircraft, missiles and sensors for the military, with the Lattice software that runs them, in factories it funds itself.'],
+    ['Hadrian','new/hadrian.svg',0,14,'Frontier and Security','Builds AI-powered, fully automated factories that make precision parts for aerospace and defense.'],
+    ['Kalshi','kalshi',17,24,'New Financial Rails','Runs a CFTC-regulated exchange where people and institutions trade contracts on real-world events, from sports and politics to commodities.'],
+    ['Mercury','new/mercury.svg',0,25,'New Financial Rails','Provides banking and finance software to startups and small companies through partner banks, while it seeks a bank charter of its own.'],
+    ['Aven','new/aven.svg',0,24,'New Financial Rails','Issues credit cards secured on the cardholder\'s home equity, built to cost homeowners less interest than an unsecured card.']
+  ];
+  var ART={"Valar Atomics": "v7/valar-nuclear.jpg", "Crusoe": "v7/crusoe-servers.jpg", "Cerebras": "v7/cerebras-chip.jpg", "Lambda": "city-lights.webp", "Databricks": "v7/databricks-racks.jpg", "Anthropic": "v7/anthropic-binary.webp", "OpenAI": "v7/sx-intel.jpg", "Perplexity": "v7/perplexity-orb.jpg", "Replit": "v7/replit-eye.jpg", "Higgsfield": "aurora.webp", "Mercor": "lab.webp", "ZaiNar": "earth-night.webp", "Prometheus": "poster2.webp", "Atoms": "about-horizon.webp", "Apptronik": "v7/sx-physical.jpg", "Foundation Robotics": "gripper.webp", "SpaceX": "launch.webp", "Impulse Space": "orbit.webp", "Astranis": "poster1.webp", "Anduril": "v7/sx-defense.jpg", "Hadrian": "v7/sx-space.jpg", "Kalshi": "v7/kalshi-discs.jpg", "Mercury": "v7/mercury-coin.webp", "Aven": "v7/aven-card.jpg"};
+  var CATS=['Intelligence','Physical AI','Compute and Power','New Financial Rails','Frontier and Security']; // homepage hero chapter order
+  function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+  function logo(c){
+    var h=Math.max(c[3],14);
+    return c[1]?'<img src="img/logos/'+c[1]+(c[1].indexOf('.')>-1?'':'.svg')+'" alt="'+esc(c[0])+'"'+(c[6]?' class="'+c[6]+'"':'')+' style="--h:'+h+'" decoding="async">'
+               :'<span class="wm">'+esc(c[0])+'</span>';
+  }
+  var grid=document.getElementById('vGrid');
+  grid.innerHTML=CO.map(function(c,i){
+    return '<li class="v2c fu" id="'+slug(c[0])+'" data-cat="'+esc(c[4])+'" style="--td:'+(i%3*.08)+'s">'+
+      '<div class="lg">'+logo(c)+'</div><h2 class="sr-only">'+esc(c[0])+'</h2>'+
+      '<p>'+esc(c[5])+'</p>'+
+      '<div class="ph"><img src="img/'+ART[c[0]]+'" alt="" loading="lazy" decoding="async"></div></li>';
+  }).join('');
+  var cards=[].slice.call(grid.children);
+
+  var q=document.getElementById('vQ'),tabs=document.getElementById('vTabs'),bar=document.getElementById('vBar'),
+      st=document.getElementById('vStatus'),empty=document.getElementById('vEmpty'),cat='All';
+  tabs.innerHTML=['All'].concat(CATS).map(function(k){
+    return '<button class="pill" type="button" aria-pressed="'+(k==='All')+'" aria-controls="vGrid" data-k="'+esc(k)+'">'+esc(k)+'</button>';
+  }).join('');
+  function apply(){
+    var t=q?q.value.trim().toLowerCase():'',shown=0;
+    cards.forEach(function(el,i){
+      var c=CO[i],ok=(cat==='All'||c[4]===cat)&&(!t||(c[0]+' '+c[4]).toLowerCase().indexOf(t)>-1);
+      el.hidden=!ok;if(ok){shown++;el.classList.add('su-in');}
+    });
+    empty.hidden=shown>0;
+    st.textContent=shown+(shown===1?' company':' companies')+(cat!=='All'?' in '+cat:'')+(t?' matching “'+t+'”':'');
+  }
+  if(q)q.addEventListener('input',apply);
+  tabs.addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;
+    cat=b.dataset.k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed',x===b);});
+    b.scrollIntoView({block:'nearest',inline:'nearest'});apply();
+    var top=document.getElementById('companies').getBoundingClientRect().top+scrollY-bar.offsetHeight;
+    if(scrollY>top)scrollTo({top:top,behavior:'instant'});});
+  apply();
+
+  // arriving from a homepage "Read more" link: highlight that company
+  if(location.hash.length>1){var tg=document.getElementById(location.hash.slice(1));
+    if(tg&&tg.classList.contains('v2c')){tg.classList.add('su-in','flash');var go=function(){tg.scrollIntoView({block:'center',behavior:'instant'});};go();addEventListener('load',go,{once:true});setTimeout(function(){tg.classList.remove('flash');},2600);}}
+  /* ---------- image reveal: three Shift strips per photo, once decoded and in view ---------- */
+  var rvs=[].slice.call(document.querySelectorAll('.rv'));
+  rvs.forEach(function(t){
+    var src=t.getAttribute('data-src'),alt=t.getAttribute('data-alt')||'',h='';
+    for(var k=0;k<3;k++)h+='<span class="strip"><b></b><img src="'+src+'" alt="'+(k===0?esc(alt):'')+'"'+(k?' aria-hidden="true"':'')+' decoding="async"></span>';
+    t.innerHTML='<div class="rv-in">'+h+'</div>';
+    if(!alt)t.setAttribute('aria-hidden','true');
+  });
+  function reveal(t){
+    if(t._rv)return;t._rv=1;
+    var img=t.querySelector('img'),go=function(){t.classList.add('in');};
+    if(img.complete&&img.naturalWidth)go();else{img.addEventListener('load',go,{once:true});img.addEventListener('error',go,{once:true});}
+  }
+
+  /* ---------- text slide-up: split [data-su] into masked lines (keeps inline <em>), re-split on resize ---------- */
+  var suEls=[].slice.call(document.querySelectorAll('[data-su]'));
+  function words(el){
+    var out=[];
+    [].forEach.call(el.childNodes,function(n){
+      if(n.nodeType===1&&n.tagName==='BR'){out.push('<br>');return;} // keep deliberate line breaks
+      var em=n.nodeType===1&&n.tagName==='EM';
+      (n.textContent||'').split(/\s+/).forEach(function(w){if(w)out.push(em?'<em>'+esc(w)+'</em>':esc(w));});
+    });
+    return out;
+  }
+  function split(el){
+    el.innerHTML=words(el).map(function(w){return w==='<br>'?w:'<span class="su-w"><span>'+w+'</span></span>';}).join(' ');
+  }
+  // stagger by visual line: words on the same line share a delay (only timing depends on this, never layout)
+  function lineIdx(el){
+    var last=null,li=-1;
+    [].forEach.call(el.querySelectorAll('.su-w'),function(w){
+      var t=w.offsetTop;if(last===null||t>last+4){li++;last=t;}
+      w.style.setProperty('--li',li);
+    });
+  }
+  suEls.forEach(split);
+  function idxAll(){suEls.forEach(lineIdx);}
+  idxAll();
+  document.fonts&&document.fonts.ready.then(idxAll);
+  var suT;addEventListener('resize',function(){clearTimeout(suT);suT=setTimeout(idxAll,150);});
+
+  var fus=[].slice.call(document.querySelectorAll('.fu'));
+  function check(){
+    var lim=innerHeight*.9,i,e;
+    for(i=0;i<suEls.length;i++){e=suEls[i];if(!e.hasAttribute('data-hold')&&!e.classList.contains('su-in')&&e.getBoundingClientRect().top<lim)e.classList.add('su-in');}
+    for(i=0;i<fus.length;i++){e=fus[i];if(!e.classList.contains('su-in')&&e.getBoundingClientRect().top<lim)e.classList.add('su-in');}
+    for(i=0;i<rvs.length;i++){e=rvs[i];if(!e._rv&&e.getBoundingClientRect().top<innerHeight*.85)reveal(e);}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
+  check();addEventListener('load',check);requestAnimationFrame(function(){requestAnimationFrame(check);});
+})();
+</script>
+</body>
+</html>

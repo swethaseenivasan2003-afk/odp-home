@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The firm · Open Doors Partners</title>
+<meta name="description" content="Open Doors Partners: about the firm, thesis, vision and team (Figma node 124-9776).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&display=swap">
+<style>
+/* Figma frame is 1440 wide with 60px side margins; sizes below scale from that */
+:root{
+  --mid:#09162D;--conv:#183159;--pblue:#73A8CA;--mist:#E8F4E9;--orange:#F47D20;--link:#265092;
+  --tile:#f1f2f5;--strip:#f4f9f6;
+  --sans:'Google Sans Flex',system-ui,sans-serif;
+  --g:clamp(20px,4.1667vw,60px);
+  --ease:cubic-bezier(.165,.84,.44,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#000;font-family:var(--sans);font-variation-settings:"GRAD" 0,"ROND" 0,"wdth" 100;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+h1,h2,h3,p{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* eyebrow: orange square + label */
+.eb{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:-.01em;color:var(--mid);text-transform:uppercase}
+.eb::before{content:"";width:16px;height:16px;background:var(--orange);flex:none}
+.eb.light{color:#fff}
+
+/* button: navy block, uppercase */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;min-width:143px;background:var(--mid);color:#fff;font-size:14px;line-height:1;text-transform:uppercase;transition:background .25s}
+.btn:hover{background:var(--conv)}
+.btn:focus-visible,.pill:focus-visible,.seg:focus-visible{outline:2px solid var(--pblue);outline-offset:3px}
+
+/* ---------- header ---------- */
+/* first three sections (header + hero, about, people) use an 80px side margin at 1440 (5.5556vw), 20px minimum */
+.hdr,.hero,.about,.tm,.pf{--g:clamp(20px,5.5556vw,80px)}
+/* header sits on the hero video (white), and scrolls away with it */
+.hdr{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;height:90px;padding:0 var(--g);background:transparent;color:#fff}
+.hdr-logo img{width:180px;height:auto}
+.nav{display:flex;gap:32px;margin-left:auto;font-size:16px;line-height:22.4px;color:#fff} /* links sit in the right corner */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+
+/* ---------- hero ---------- */
+.hero-v{position:relative;height:calc(100vh - 75px);height:calc(100svh - 75px);min-height:520px;overflow:hidden;background:var(--mid);color:#fff} /* video + logo strip = one screen */
+.hero-v::before{content:"";position:absolute;inset:0 0 auto 0;height:28%;z-index:1;background:linear-gradient(to bottom,rgba(9,22,45,.55),rgba(9,22,45,0));pointer-events:none}
+.hero-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-v::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,22,45,.7),rgba(9,22,45,0) 55%);pointer-events:none}
+.h1{max-width:931px;font-weight:400;font-size:clamp(38px,4.444vw,64px);line-height:1.2;letter-spacing:-.031em;text-wrap:balance}
+/* text on the video, in two phases that swap with the footage: A = heading + subtext, B = caption once the Earth rises */
+.hv-text{position:absolute;left:var(--g);right:var(--g);bottom:clamp(100px,13vh,140px);z-index:2}
+.hv-a{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,2vw,40px)}
+.hero-sub{flex:none;white-space:nowrap;font-size:clamp(14px,1.04vw,16px);line-height:1.5;color:rgba(255,255,255,.82);padding-bottom:.5em}
+.hv-b{position:absolute;left:0;bottom:0;max-width:600px;font-weight:300;font-size:clamp(28px,2.917vw,42px);line-height:1.2;letter-spacing:-.045em} /* Figma 571:70 */
+.hv-a,.hv-b{pointer-events:none}
+/* exit: words slide up and out; enter: they rise from below (su-pre resets them without animating) */
+.su-out .su-w>span{transform:translateY(-110%);transition-delay:calc(var(--li,0) * .05s)}
+.su-pre .su-w>span{transform:translateY(110%)!important;transition:none!important}
+/* progress lines: four chapters of the video; the active one names the industry shown in the logo strip */
+.plines{position:absolute;left:var(--g);right:var(--g);bottom:clamp(20px,2.4vw,34px);z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg{all:unset;cursor:pointer;display:block;padding-top:0}
+.seg .trk{display:block;position:relative;height:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.seg .fill{position:absolute;inset:0;background:rgba(255,255,255,.85);transform:scaleX(0);transform-origin:left}
+.seg .lbl{display:block;margin-top:15px;font-weight:300;font-size:16px;color:rgba(255,255,255,.35);transition:color .4s}
+.seg[aria-current="true"] .lbl,.seg:hover .lbl{color:rgba(255,255,255,.95)}
+
+/* logo strip: shows the companies in the active industry */
+#strip{position:relative;height:75px;background:var(--strip);overflow:hidden}
+.lg-set{position:absolute;inset:0;display:flex;align-items:center;gap:clamp(36px,6.1vw,88px);padding:0 var(--g);list-style:none;margin:0}
+.lg-set li{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i)*60ms)}
+.lg-set.on li{opacity:1;transform:none;transition-delay:calc(var(--i)*70ms + 200ms)}
+.lg-set img{height:var(--h);width:auto}
+.wm{font-weight:600;font-size:19px;letter-spacing:-.02em;color:#000;opacity:.88}  /* text stand-in where we have no logo file */
+.strip-tag{position:absolute;right:var(--g);top:50%;transform:translateY(-50%);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(9,22,45,.45)}
+
+/* ---------- about ---------- */
+/* text sits high, the photo low and larger, so the screen reads as a diagonal rather than a gap */
+.about{padding:clamp(56px,7.6vw,110px) var(--g) clamp(28px,2.9vw,42px)} /* Figma 117:9352: ~110px under the strip, ~72px from the credentials line to the cards */
+/* one striped band runs behind About and the founders: light at the top, blue behind the cards, white at the bottom */
+.ab-band{position:relative;isolation:isolate;overflow:hidden;background:url(img/v7/people-bg.jpg) no-repeat 50% 0/max(198.3%,1100px) 1540px}
+/* text column runs the full row height so the button can sit on the photo's bottom edge */
+.about-txt{display:flex;flex-direction:column;align-items:center;text-align:center}
+.about .eb{justify-content:center}
+.about h2{margin-top:10px;font-weight:400;font-size:clamp(32px,3.9vw,56px);line-height:.98;letter-spacing:-.0185em;color:#000}
+.about em{font-style:normal;color:var(--link)}
+.about .creds{margin-top:clamp(36px,4.9vw,70px);font-size:clamp(13px,1.04vw,15px);letter-spacing:.01em;color:var(--mid)}
+
+/* ---------- team ---------- */
+/* light band behind the team (Figma 571:870): image is twice the frame width, centred, starting 83px above the section */
+.tm{position:relative;color:#000;padding:30px var(--g) clamp(120px,16.4vw,236px)}
+.tm-in{margin:0;display:flex;flex-direction:column;align-items:center;gap:80px}
+.sec-head{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.tm h2{max-width:782px;font-weight:300;font-size:clamp(34px,3.75vw,54px);line-height:1;letter-spacing:-.0185em}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4.44vw,64px);width:100%;max-width:1196px;margin:0 auto}
+/* founder hover, two steps: (1) the white bar sweeps right and the mark's blocks stretch to full height until the bar is solid,
+   (2) the solid bar rises over the photo and the bio fades in. Leaving plays it backwards. */
+@property --cut{syntax:'<length>';inherits:false;initial-value:0px}
+@property --blk{syntax:'<percentage>';inherits:false;initial-value:33.4%}
+.tm-card{--bh:clamp(72px,6.6vw,95px);position:relative;display:flex;flex-direction:column;outline:none}
+.tm-ph{position:relative;aspect-ratio:566/446;overflow:hidden;background:linear-gradient(to bottom,#8DB4D2 0%,#C3D9E8 55%,#EEF4F6 100%)} /* soft sky behind the cut-out */
+.tm-ph .rv{position:absolute;inset:0}
+.tm-bar{--w:linear-gradient(#fff,#fff);--cut:calc(var(--bh)*.81);--blk:33.4%;position:relative;height:var(--bh);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 clamp(14px,1.4vw,20px);color:#111;
+  /* white bar that turns into the ODP mark at its right end: the mark's blocks are white, its gaps let the band show through (Figma DEC 9) */
+  background:
+    var(--w) left top/calc(100% - var(--cut)) 100% no-repeat,
+    var(--w) right calc(var(--bh)*.5136) top/calc(var(--bh)*.2042) 100% no-repeat,
+    var(--w) right calc(var(--bh)*.2105) top/calc(var(--bh)*.2042) var(--blk) no-repeat,
+    var(--w) right calc(var(--bh)*.2105) bottom/calc(var(--bh)*.2042) var(--blk) no-repeat,
+    var(--w) right 0 center/calc(var(--bh)*.2105) var(--blk) no-repeat;
+  --io:cubic-bezier(.65,0,.35,1);transition:--cut .34s var(--io) .28s,--blk .24s var(--io) .38s}
+.tm-card:hover .tm-bar,.tm-card:focus-within .tm-bar{--cut:0px;--blk:100%;transition:--cut .36s var(--io),--blk .24s var(--io)}
+/* hover / focus: the card turns into a white panel with the bio and a read-more link */
+.tm-hover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:clamp(20px,2.2vw,32px);background:#fff;
+  clip-path:inset(calc(100% - var(--bh)) 0 0 0);opacity:0;visibility:hidden;
+  transition:clip-path .3s cubic-bezier(.65,0,.35,1),opacity 0s linear .3s,visibility 0s linear .3s}
+.tm-card:hover .tm-hover,.tm-card:focus-within .tm-hover{clip-path:inset(0 0 0 0);opacity:1;visibility:visible;
+  transition:clip-path .38s cubic-bezier(.65,0,.35,1) .34s,opacity 0s linear .34s,visibility 0s linear .34s}
+.tm-hover>*{opacity:0;transform:translateY(8px);transition:opacity .12s,transform .12s}
+.tm-card:hover .tm-hover>*,.tm-card:focus-within .tm-hover>*{opacity:1;transform:none;transition:opacity .3s var(--ease) .62s,transform .35s var(--ease) .62s}
+.tm-hover h3{font-weight:500;font-size:clamp(20px,1.67vw,24px);line-height:1.2;color:#111}
+.tm-hover .role{margin-top:6px;font-size:12px;letter-spacing:.02em;color:#6b6b66}
+.tm-hover p{margin-top:clamp(18px,2.2vw,32px);max-width:30ch;font-size:clamp(15px,1.2vw,17px);line-height:1.5;color:#222}
+.tm-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.tm-hover .btn{min-width:0;height:40px;padding:0 20px;font-size:12px}
+.tm-hover .mk{display:block;width:22px;height:auto;fill:var(--mid)}
+@media (prefers-reduced-motion:reduce){.tm-hover{clip-path:none!important}}
+.tm-bar h3{font-weight:400;font-size:clamp(18px,1.67vw,24px);line-height:1.2}
+.tm-bar span{font-weight:300;font-size:12px;letter-spacing:.02em;color:#3a3f48}
+.tm-card p{max-width:60ch;font-weight:300;font-size:18px;line-height:22.25px;color:#121212}
+
+/* ---------- portfolio ---------- */
+.pf{position:relative;z-index:1;padding:104px var(--g) 108px} /* sits above the people band, which runs on past its own section */
+.pf h2{font-weight:400;font-size:clamp(34px,3.75vw,54px);letter-spacing:-.0185em;color:#000}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:clamp(32px,4.2vw,60px) 0 clamp(40px,4.9vw,70px)}
+.pill{all:unset;cursor:pointer;padding:10px 16px;min-width:47px;text-align:center;border:1px solid var(--mid);border-radius:100px;font-size:16px;letter-spacing:-.01em;color:var(--mid);transition:background .25s,color .25s}
+.pill:hover{background:rgba(9,22,45,.06)}
+.pill[aria-pressed="true"]{background:var(--mid);color:#fff}
+.pf-body{display:grid;grid-template-columns:minmax(0,966fr) minmax(0,333fr);gap:clamp(16px,1.8vw,26px)} /* full width between the 32px margins; tiles widen with it */
+.pf-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:16px;list-style:none;margin:0;padding:0}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;min-height:113px;background:var(--tile);transition:opacity .4s,background .3s;outline:none}
+.tile img{height:var(--h);width:auto;max-width:72%;object-fit:contain;transition:transform .5s var(--ease)}
+.tile .wm{font-size:clamp(15px,1.25vw,18px);font-weight:600;letter-spacing:-.01em;text-align:center;padding:0 10px}
+.tile.empty{pointer-events:none}
+/* official files drawn for dark backgrounds: Foundation and the white wordmarks go dark, Atoms' tan is deepened for contrast */
+.tile img.inv{filter:invert(1)}
+.tile img.ink{filter:brightness(0)}
+.tile img.deep{filter:brightness(.62) saturate(1.2)}
+.tile:hover,.tile:focus-within{z-index:5;background:#fff;box-shadow:0 0 0 1px var(--mid),0 14px 30px -14px rgba(9,22,45,.35)}
+/* while one tile is hovered, the rest step back */
+.pf-grid:has(.tile:not(.more):not(.dim):hover) .tile:not(:hover),
+.pf-grid:has(.tile:not(.more):not(.dim):focus-within) .tile:not(:focus-within){opacity:.32}
+/* while a sector filter is on, faded tiles stay inert: no highlight, no card */
+.tile.dim:hover,.tile.dim:focus-within{z-index:auto;background:var(--tile);box-shadow:none}
+.tile.dim .pc{display:none}
+/* hover card: small black mark + name + sector, wireframe line, read-more link */
+.pc{position:absolute;top:calc(100% + 10px);left:0;width:max(100%,340px);background:#fff;border:1px solid #e3e3e0;box-shadow:0 18px 40px -12px rgba(9,22,45,.22);
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:top left;transition:opacity .28s var(--ease),transform .35s var(--ease),visibility 0s linear .35s;text-align:left;cursor:default}
+.pf-grid .tile:nth-child(6n) .pc,.pf-grid .tile:nth-child(6n-1) .pc{left:auto;right:0;transform-origin:top right}
+.pc::before{content:"";position:absolute;left:0;right:0;top:-11px;height:11px} /* hover bridge between tile and card */
+/* bottom row (tiles 9–12): the card opens above the logo instead */
+.pf-grid .tile:nth-child(n+19) .pc{top:auto;bottom:calc(100% + 10px);transform:translateY(-8px) scale(.98);transform-origin:bottom left}
+.pf-grid .tile:nth-child(n+23) .pc{transform-origin:bottom right}
+.pf-grid .tile:nth-child(n+19) .pc::before{top:auto;bottom:-11px}
+.pf-grid .tile:nth-child(n+19):hover .pc,.pf-grid .tile:nth-child(n+19):focus-within .pc{transform:none}
+.tile:hover .pc,.tile:focus-within .pc{opacity:1;visibility:visible;transform:none;transition:opacity .28s var(--ease),transform .35s var(--ease),visibility 0s}
+.pc-h{display:flex;align-items:center;gap:14px;padding:22px 24px;border-bottom:1px solid #e6e6e3}
+.pc-h .mk{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.pc-h .mk img{max-width:30px;max-height:28px;width:auto;height:auto;filter:brightness(0)}
+.pc-h .mk b{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-size:15px;font-weight:600}
+.pc-h strong{font-weight:400;font-size:21px;letter-spacing:-.01em;color:#111}
+.pc-h .ps{margin-left:auto;font-size:14px;color:#6b6b66;text-align:right}
+.pc p{padding:18px 24px 20px;font-size:15px;line-height:1.5;color:#222}
+.pc a{display:flex;align-items:center;gap:10px;padding:18px 24px;border-top:1px solid #e6e6e3;font-size:16px;color:#111;transition:background .2s}
+.pc a svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.pc a:hover{background:#f6f6f4}
+.pc a:hover svg{transform:translateX(3px)}
+.tile.dim,.tile.dim.su-in{opacity:.28}
+.tile.more{background:transparent;border:1px solid rgba(9,22,45,.18);font-size:15px;color:var(--mid);gap:8px}
+.tile.more:hover{background:var(--mid);color:#fff}
+.pf-side{position:relative;min-height:300px;overflow:hidden;background:var(--mid)} /* stretches to the grid's four rows */
+/* side reel: frames of the selected industry cross-fade with a slow push-in, like a looping GIF.
+   A frame can also be an .mp4 — it then plays as a muted loop */
+.pf-side .fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity .9s var(--ease),transform 3.6s linear}
+.pf-side .fr.on{opacity:1;transform:scale(1)}
+
+/* ---------- sectors ---------- */
+.sx{position:relative;padding:110px 0 32px;overflow:hidden}
+.sx-bg{position:absolute;left:0;right:0;top:295px;bottom:30px;background:linear-gradient(17.06deg,#73A8CA 0%,#183159 100%)}
+.sx-intro{position:relative;z-index:2;width:44.75%;min-width:min(100%,460px);min-height:411px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:40px var(--g);background:var(--mist)}
+.sx-intro h2{max-width:440px;font-weight:300;font-size:clamp(38px,3.75vw,54px);line-height:1.13;letter-spacing:-.0385em}
+.sx-intro .sub{font-size:20px;letter-spacing:.05em;margin:12px 0 30px}
+.sx-intro .btn{align-self:flex-start}
+.sx-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);margin-top:-97px}
+.sx-grid>*{aspect-ratio:289/400;min-height:300px}
+.sx-img{position:relative}
+.sx-img .rv{position:absolute;inset:0}
+.sx-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff;background:rgba(21,45,83,.71);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sx-card .no{position:absolute;left:16px;top:21%;font-weight:300;font-size:clamp(48px,5.36vw,77px);line-height:1;color:rgba(250,250,250,.19)}
+.sx-card h3{position:absolute;left:23px;right:16px;top:44%;font-weight:400;font-size:clamp(26px,2.917vw,42px);line-height:1}
+.sx-card p{font-weight:200;font-size:18px;line-height:24px}
+/* hover: a Perspective Blue field rises from the bottom, number brightens, title and line lift, arrow slides in */
+.sx-card{overflow:hidden;cursor:pointer;transition:border-color .4s}
+.sx-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#73A8CA 0%,rgba(115,168,202,.55) 45%,rgba(24,49,89,0) 100%);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.sx-card{isolation:isolate}
+.sx-card .no,.sx-card h3,.sx-card p{transition:transform .5s var(--ease),color .4s}
+.sx-card p::after{content:"→";display:inline-block;margin-left:8px;font-weight:300;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .45s var(--ease)}
+.sx-card:hover{border-color:rgba(255,255,255,.35)}
+.sx-card:hover::before{transform:scaleY(1)}
+.sx-card:hover .no{color:rgba(255,255,255,.55);transform:translateY(-8px)}
+.sx-card:hover h3{transform:translateY(-8px)}
+.sx-card:hover p{transform:translateY(-4px)}
+.sx-card:hover p::after{opacity:1;transform:none}
+
+/* ---------- insights ---------- */
+.ins{padding:92px var(--g) 140px}
+.ins-in{max-width:1327px;margin:0 auto}
+.ins-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:10px;margin-bottom:80px}
+.ins-head>div{display:flex;flex-direction:column;gap:10px}
+.ins h2{font-weight:400;font-size:clamp(34px,3.75vw,54px);letter-spacing:-.0185em}
+.ins-grid{display:grid;grid-template-columns:617fr 321fr 321fr;gap:34px;align-items:start}
+.art{display:flex;flex-direction:column;gap:12px}
+.art-ph{position:relative;overflow:hidden;aspect-ratio:293/218}
+.art.big .art-ph{aspect-ratio:617/348}
+.art-ph .rv{position:absolute;inset:0}
+.tag{z-index:1}
+.tag{position:absolute;left:12px;top:14px;padding:4px 12px;background:#fff;font-size:12px;line-height:1.2;color:#161616}
+.art h3{font-weight:400;font-size:19px;line-height:1.2;color:#090908}
+.art time{display:block;margin-top:-7px;font-size:12px;color:#665e52}
+
+/* ---------- footer ---------- */
+.ft{background:#000;color:#fff;padding:64px 80px 120px}
+.ft-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.25)}
+.ft-logo img{width:165px;height:auto;margin-top:22px}
+.ft-right{display:flex;gap:0;align-items:flex-start}
+.ft-nav,.ft-legal{list-style:none;margin:0;padding:0}
+.ft-nav{display:flex;flex-direction:column;gap:24px;font-size:16px;width:183px}
+.ft-legal{display:flex;flex-direction:column;gap:20px;font-size:14px;color:rgba(255,255,255,.7);width:211px}
+.ft-nav a:hover,.ft-legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ft-contact{display:inline-flex;align-items:center;justify-content:center;width:117px;height:49px;background:#eee;color:#000;font-size:16px;transition:background .25s}
+.ft-contact:hover{background:#fff}
+.ft-disc{padding-top:32px}
+.ft-disc h2{font-weight:400;font-size:14px;letter-spacing:.06em;margin-bottom:20px}
+.ft-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ft-cols ol{margin:0;padding-left:26px;font-size:14px;line-height:21px;color:rgba(255,255,255,.78)}
+.ft-cols li{padding-left:4px}
+.ft-cols li+li{margin-top:14px}
+
+/* ---------- motion (from v6) ---------- */
+/* text slides up line by line from a mask when it scrolls into view */
+.su-w{display:inline-block;vertical-align:top;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em} /* each word masked; text wraps naturally */
+.su-w>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease) calc(var(--td,0s) + var(--li,0) * .08s)}
+.su-in .su-w>span{transform:none}
+/* images arrive with the ODP Shift: three horizontal thirds drawn in from the left, middle third leading,
+   first as a Perspective Blue block, then the photo wipes over it */
+.rv{position:relative;overflow:hidden;width:100%;height:100%}
+.rv-in{position:absolute;inset:0;transition:transform 1.2s var(--ease)}
+.rv .strip{position:absolute;left:0;right:0;height:calc(33.34% + 1px);overflow:hidden}
+.rv .strip:nth-child(2){top:33.33%}.rv .strip:nth-child(3){top:66.66%}
+.rv .strip b{position:absolute;inset:0;background:var(--pblue);clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ease) calc(var(--d,0s) + var(--sd,0s))}
+.rv .strip img{position:absolute;left:0;width:100%;height:300%;object-fit:cover;object-position:var(--op,50% 50%);clip-path:inset(0 100% 0 0);transform:scale(1.08);transform-origin:left center;
+  transition:clip-path .9s var(--ease) calc(var(--d,0s) + var(--sd,0s) + .22s),transform 1.6s var(--ease) calc(var(--d,0s) + var(--sd,0s) + .22s)}
+.rv .strip:nth-child(1) img{top:0}.rv .strip:nth-child(2) img{top:-100%}.rv .strip:nth-child(3) img{top:-200%}
+.rv .strip:nth-child(1),.rv .strip:nth-child(3){--sd:.1s}
+.rv.in .strip b,.rv.in .strip img{clip-path:inset(0 0 0 0)}
+.rv.in .strip b{opacity:0;transition:clip-path .7s var(--ease) calc(var(--d,0s) + var(--sd,0s)),opacity 0s linear calc(var(--d,0s) + 1.6s)}
+.rv.in .strip img{transform:none}
+/* hover zoom acts on the whole photo */
+.sx-img:hover .rv-in,.art:hover .rv-in{transform:scale(1.04)}
+/* logo strip, tiles, buttons and pills fade up */
+.fu{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) var(--td,0s),transform .8s var(--ease) var(--td,0s)}
+.fu.su-in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+/* hero subtext stacks under the heading before the two would squeeze it to three lines */
+@media (max-width:1300px){
+  .hv-a{flex-direction:column;align-items:flex-start;gap:18px}
+  .hero-sub{flex:none;max-width:520px;padding-bottom:0;white-space:normal}
+}
+@media (max-width:1100px){
+  .pf-body{grid-template-columns:1fr}
+  .pf-side{display:none}
+  .sx-grid{grid-template-columns:repeat(2,1fr);margin-top:0}
+  .sx-grid>*{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
+  .sx-bg{top:420px}
+  .sx-intro{width:100%}
+  .ins-grid{grid-template-columns:1fr 1fr}
+  .art.big{grid-column:1/-1}
+  .ft{padding:56px var(--g) 80px}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .hdr-logo img{width:150px}
+  .pf-grid{grid-template-columns:repeat(2,1fr)}
+  .pc,.pf-grid .tile:nth-child(6n) .pc,.pf-grid .tile:nth-child(6n-1) .pc{width:auto;left:0;right:0}
+  .pf-grid .tile:nth-child(n+19):not(:nth-child(n+23)) .pc{top:calc(100% + 10px);bottom:auto;transform-origin:top left}
+  .pf-grid .tile:nth-child(n+19):not(:nth-child(n+23)) .pc::before{top:-11px;bottom:auto}
+  .pc-h{padding:16px}.pc p{padding:14px 16px;font-size:15px}.pc a{padding:14px 16px}
+  .tm-grid{grid-template-columns:1fr;gap:48px}
+  .seg .lbl{font-size:13px}
+  #strip{height:64px}
+  .hero-v{height:calc(100vh - 64px);height:calc(100svh - 64px)}
+  .lg-set{gap:28px}
+  .lg-set img{height:calc(var(--h)*.8)}
+  .about{min-height:0}
+  .strip-tag{display:none}
+  .ft-top{flex-direction:column}
+  .ft-right{flex-wrap:wrap;gap:32px}
+  .ft-cols{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:560px){
+  .sx-grid{grid-template-columns:1fr}
+  .ins-grid{grid-template-columns:1fr}
+  .ins-head{flex-direction:column;align-items:flex-start;margin-bottom:40px}
+  .lg-set{overflow-x:auto;scrollbar-width:none}
+  .lg-set::-webkit-scrollbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+  .su-w>span,.fu{transform:none!important;opacity:1!important}
+  .rv .strip b{display:none}.rv .strip img{clip-path:none!important;transform:none!important}
+}
+
+/* ================= FIRM PAGE (Figma node 124-9776) — measured from the frame at 1440 ================= */
+.fm,body .hdr{--g:clamp(20px,4.1667vw,60px)} /* this page uses the design's 60px margin */
+.hdr .nav a.on::after{transform:scaleX(1)}
+/* 1 hero: photo 896 tall; heading from ~263px, hairline at ~445px, line of copy on the right just under it */
+.f-hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--mid);color:#fff}
+.f-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s var(--ease)}
+.f-hero.in>img{transform:none}
+.f-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:26%;background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent);z-index:1}
+.f-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
+.f-hero .in-wrap{position:absolute;left:var(--g);right:var(--g);top:29.4%;z-index:2}
+.f-hero h1{font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1.26;letter-spacing:-.031em}
+.f-hero hr{margin:clamp(14px,1.75vw,25px) 0 0;border:0;border-top:1px solid rgba(255,255,255,.3)}
+.f-hero .sub{margin:clamp(18px,2.1vw,30px) 0 0 auto;width:min(480px,100%);font-size:clamp(16px,1.389vw,20px);line-height:1.45;color:rgba(255,255,255,.92)}
+/* 2 about & thesis: label left, content from x≈315; stat cards on the band */
+.f-about{position:relative;isolation:isolate;overflow:hidden;padding:clamp(64px,7.6vw,109px) var(--g) clamp(120px,15.3vw,221px);
+  background:url(img/v7/people-bg.jpg) no-repeat 50% calc(100% + 141px)/max(198.3%,1100px) 940px} /* white above; the band's blue core sits on the stat cards */
+.f-grid{display:grid;grid-template-columns:clamp(160px,17.7vw,255px) minmax(0,1008px);justify-content:center;align-items:start;max-width:1263px;margin:0 auto} /* label + content centred as one block */
+.f-grid>.eb{margin-top:.75em}
+.f-grid h2{font-weight:400;font-size:clamp(32px,3.47vw,50px);line-height:1.06;letter-spacing:-.02em;color:#000}
+.f-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,32px);margin-top:clamp(56px,6.7vw,96px)}
+/* each point sits in a card, as the team cards: soft grey, 14px corners (2026-12-11) */
+.f-items>div{padding:clamp(24px,2.8vw,40px);background:#F6F7F9;border-radius:14px;transition:background .35s var(--ease)}
+.f-items>div:hover{background:#EEF1F5}
+@media (min-width:1101px){.f-items{margin-left:calc(-1 * clamp(160px,17.7vw,255px))}} /* boxes run under the label column too, so each is wider */
+.f-items svg{display:block;width:40px;height:40px;stroke:var(--link);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.f-items svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1) calc(var(--td,0s) + .15s)}
+.f-items .su-in svg *{stroke-dashoffset:0}
+/* hover: the icon draws itself again (reset instantly, then redraw with no delay) */
+.f-items .redraw-0 svg *{transition:none!important;stroke-dashoffset:1!important}
+.f-items .redraw svg *{transition-delay:0s!important}
+.f-items svg{transform:scale(.85);opacity:0;transition:transform .7s var(--ease) var(--td,0s),opacity .5s var(--ease) var(--td,0s)}
+.f-items .su-in svg{transform:none;opacity:1}
+.f-items p{margin-top:clamp(20px,2.3vw,33px);font-size:clamp(17px,1.53vw,22px);line-height:1.5;letter-spacing:-.005em;color:#121212}
+.f-stats{display:flex;justify-content:center;margin-top:clamp(120px,19.2vw,277px)}
+.f-stat{display:flex;height:clamp(180px,16.7vw,240px)}
+.f-stat .card{flex:none;width:clamp(230px,22.2vw,320px);height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,2.8vw,40px) clamp(20px,2.2vw,32px) clamp(20px,2.15vw,31px);background:#fff}
+.f-stat .card .eb{font-size:clamp(13px,1.11vw,16px)}
+.f-stat .card b{font-weight:400;font-size:clamp(56px,6.25vw,90px);line-height:.8;letter-spacing:-.04em;color:#000}
+.f-stat .card b.sm{font-size:clamp(28px,3.05vw,44px);line-height:.98;letter-spacing:-.03em}
+/* translucent ODP-mark blocks between the cards: 18px gap · 38px column (top + bottom thirds) · 40px column (middle third) · 18px gap */
+.f-stat .mk{flex:none;width:clamp(60px,5.4vw,78px);height:100%;margin:0 clamp(12px,1.25vw,18px);--w:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6));
+  background:var(--w) 0 top/48.7% 33.4% no-repeat,var(--w) 0 bottom/48.7% 33.4% no-repeat,var(--w) 100% center/51.3% 33.4% no-repeat} /* attached to the card, no gap; space only before the next card */
+/* 3 vision */
+.f-vision{position:relative;height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.2vw,32px);overflow:hidden;background:#000;color:#fff;text-align:center;padding:0 var(--g) 40px}
+.f-vision>video,.f-vision>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f-vision::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(0,0,0,.35),rgba(0,0,0,0) 70%);pointer-events:none} /* keeps the heading legible over the bright planet */
+.f-vision>.eb,.f-vision>h2{z-index:1}
+.f-vision .eb{position:relative;color:#fff}
+.f-vision h2{position:relative;max-width:15em;font-weight:400;font-size:clamp(40px,5.28vw,76px);line-height:1.08;letter-spacing:-.025em}
+/* 4 team */
+.f-team{padding:clamp(72px,9.4vw,135px) var(--g) clamp(56px,6.2vw,90px)}
+.f-team-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,515px);align-items:end;gap:40px}
+.f-team-h h2{margin-top:10px;font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1.1;letter-spacing:-.02em;color:#000}
+.f-team-h p{font-size:clamp(14px,1.11vw,16px);line-height:1.56;color:#121212}
+.f-team .pills{justify-content:flex-start;gap:15px 10px;margin:clamp(48px,5.8vw,84px) 0 clamp(48px,5.6vw,81px)}
+.f-team .pill{padding:10px 18px;font-size:14px} /* design: two rows, wrapping after Accounts */
+.f-team .pills{max-width:880px}
+.f-partners{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3.9vw,56px);margin-top:clamp(48px,5.8vw,84px)} /* space the filter pills used to give */
+.f-pc .ph,.f-sc .ph{position:relative;overflow:hidden;background:linear-gradient(to bottom,#A2C1DA 0%,#CFE0EC 55%,#EEF4F6 100%)}
+.f-pc .ph{aspect-ratio:636/463}
+.f-pc .ph .rv,.f-sc .ph .rv{position:absolute;inset:0}
+.f-pc .ph .rv.in .strip b,.f-sc .ph .rv.in .strip b{transition:clip-path .7s var(--ease) calc(var(--d,0s) + var(--sd,0s)),opacity .45s ease calc(var(--d,0s) + var(--sd,0s) + .6s)} /* cut-out portraits: the blue wipe fades as the photo lands, so it never lingers behind them */
+.f-pc .meta{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:clamp(12px,1.25vw,18px)}
+.f-pc h3{font-weight:400;font-size:clamp(24px,2.22vw,32px);line-height:1.15;color:#000}
+.f-pc .role{display:block;margin-top:10px;font-size:clamp(14px,1.11vw,16px);color:#6b6b66}
+.f-pc a{margin-top:12px;font-size:clamp(13px,.97vw,14px);color:#111;white-space:nowrap;padding-bottom:3px;border-bottom:1px solid currentColor}
+.f-staff{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(36px,3.75vw,54px) clamp(16px,2.6vw,38px);margin-top:clamp(48px,4.9vw,71px);list-style:none;padding:0}
+.f-sc{transition:opacity .4s}
+.f-sc.dim{opacity:.25}
+.f-sc .ph{aspect-ratio:303/321}
+.f-sc .ph .ph-avatar{position:absolute;left:50%;bottom:0;width:62%;transform:translateX(-50%);fill:rgba(255,255,255,.8)}
+.f-sc h3{margin-top:clamp(14px,1.25vw,18px);font-weight:400;font-size:clamp(17px,1.39vw,20px);line-height:1.2;color:#000}
+.f-sc .role{display:block;margin-top:6px;font-size:clamp(13px,1.04vw,15px);color:#6b6b66}
+.f-sc.tbc h3,.f-sc.tbc .role{color:#a3a8ad}
+/* staff as cards (client reference 2026-12-11): small photo top-left, name and department at the foot */
+.f-staff{grid-template-columns:repeat(4,1fr);gap:clamp(10px,1vw,14px)}
+.f-sc{display:flex;flex-direction:column;align-items:flex-start;aspect-ratio:600/440;padding:clamp(20px,2.1vw,30px);background:#F6F7F9;border-radius:14px}
+.f-sc .ph{width:clamp(72px,6.4vw,92px);aspect-ratio:1;border-radius:8px;flex:none}
+.f-sc .ph img{object-position:50% 12%}
+.f-sc h3{margin-top:auto;padding-top:20px;font-size:clamp(18px,1.53vw,22px);letter-spacing:-.01em}
+.f-sc .role{margin-top:8px;font-size:clamp(14px,1.11vw,16px)}
+/* 5 expertise */
+.f-exp{padding:clamp(60px,7.8vw,113px) var(--g) clamp(100px,12vw,173px)}
+.f-exp h2{margin-top:10px;font-weight:400;font-size:clamp(32px,3.6vw,52px);letter-spacing:-.02em;color:#000}
+.f-exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.25vw,18px);margin-top:clamp(48px,5.6vw,81px)}
+.f-exp-grid>*{aspect-ratio:316/276;overflow:hidden;position:relative}
+.f-ec{display:flex;flex-direction:column;padding:clamp(14px,1.4vw,20px);color:#fff;background:linear-gradient(to bottom,#1E3A66 0%,#3F6691 55%,#7099BD 100%)}
+.f-ec .no{font-size:clamp(13px,1.04vw,15px);color:rgba(255,255,255,.6)}
+.f-ec h3{margin-top:clamp(28px,4.3vw,62px);font-weight:400;font-size:clamp(18px,1.67vw,24px);line-height:1.18;letter-spacing:-.01em}
+.f-ec p{margin-top:auto;font-size:clamp(13px,1.04vw,15px);line-height:1.45;color:rgba(255,255,255,.85)}
+.f-ei .rv{position:absolute;inset:0}
+/* big wordmark at the foot of the footer, edge to edge between the footer margins */
+.ft-mark{display:block;margin:clamp(40px,5vw,72px) 0 calc(clamp(60px,15.75vw,227px) * -.26);font-weight:300;font-size:clamp(60px,15.75vw,227px);line-height:.9;letter-spacing:-.02em;white-space:nowrap;
+  background:linear-gradient(to bottom,#4a6580 0%,#22313f 55%,#000 100%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+@media (max-width:1100px){
+  .f-grid{grid-template-columns:1fr;gap:20px}
+  .f-team-h{grid-template-columns:1fr}
+  .f-staff{grid-template-columns:repeat(3,1fr)}
+  .f-stats{flex-wrap:wrap;gap:16px}
+  .f-stat .mk{display:none}
+}
+@media (max-width:760px){
+  .f-items,.f-partners{grid-template-columns:1fr}
+  .f-stats{flex-direction:column;align-items:center}
+  .f-exp-grid{grid-template-columns:repeat(2,1fr)}
+  .f-staff{grid-template-columns:1fr}
+  .f-sc{aspect-ratio:auto;min-height:180px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a href="index.html" class="hdr-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="firm.html" class="on" aria-current="page">The Firm</a>
+    <!-- <a href="index.html#sectors">The Future</a> hidden from the nav 2026-12-11 -->
+    <a href="portfolio.html">Portfolio</a>
+    <a href="insights.html">Insights</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top" class="fm">
+<!-- 1 HERO (photo supplied by the client, 2026-12-10) -->
+<section class="f-hero" id="fHero" aria-labelledby="f-h1">
+  <img src="img/v7/firm-hero-amber.webp" alt="" data-plx>
+  <div class="in-wrap">
+    <h1 id="f-h1" data-su style="--td:.2s">Backing the foundations<br>of the future.</h1>
+    <hr>
+    <p class="sub" data-su style="--td:.5s">We back the private companies that the next generation of AI, energy, space, defense and finance is being built on.</p>
+  </div>
+</section>
+
+<!-- 2 ABOUT AND THESIS -->
+<section class="f-about" aria-labelledby="f-about-h">
+  <div class="f-grid">
+    <p data-su class="eb">About and thesis</p>
+    <div>
+      <h2 data-su style="--td:.08s" id="f-about-h">The foundations are being<br>built in private.</h2>
+      <div class="f-items">
+        <div class="fu" style="--td:0s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="1" cx="20" cy="20" r="16"/><path pathLength="1" d="M4 20h32M20 4c5 5 7 10 7 16s-2 11-7 16M20 4c-5 5-7 10-7 16s2 11 7 16"/></svg><p>We invest in late-stage private companies building the next generation of AI, physical AI, compute infrastructure, aerospace, defense, energy and financial technology.</p></div>
+        <div class="fu" style="--td:.1s"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M6 14h12M6 14v20h20V22"/><path pathLength="1" d="M17 23l17-17M24 6h10v10"/></svg><p>These industries are increasingly interconnected. AI needs compute, compute needs power, and emerging technologies are reshaping how governments and businesses operate.</p></div>
+        <div class="fu" style="--td:.2s"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M14 28c0-4-6-7-6-14a12 12 0 0 1 24 0c0 7-6 10-6 14z"/><path pathLength="1" d="M15 33h10M17 37h6"/></svg><p>We identify enduring value, test every investment hypothesis against evidence and direct capital towards businesses building what comes next. We pass on most opportunities.</p></div>
+        <div class="fu" style="--td:.3s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="1" cx="15" cy="13" r="6"/><path pathLength="1" d="M4 34c0-7 5-12 11-12s11 5 11 12"/><circle pathLength="1" cx="28" cy="15" r="5"/><path pathLength="1" d="M26 23c6 0 10 4 10 11"/></svg><p>Our partners invested through the internet's rise, bringing decades of investment experience and relationships across Silicon Valley.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="f-stats">
+    <div class="f-stat fu"><div class="card"><p class="eb">Companies</p><b>22</b></div><span class="mk" aria-hidden="true"></span></div>
+    <div class="f-stat fu" style="--td:.08s"><div class="card"><p class="eb">Stage</p><b class="sm">Growth -<br>Late Stage</b></div><span class="mk" aria-hidden="true"></span></div>
+    <div class="f-stat fu" style="--td:.16s"><div class="card"><p class="eb">Sectors</p><b>6</b></div></div>
+  </div>
+</section>
+
+<!-- 3 VISION: Mars still supplied by the client 2026-12-11 (replaced the Pexels 8733055 Earth video) -->
+<section class="f-vision" aria-labelledby="f-vision-h">
+  <img src="img/v7/vision-mars.webp" alt="" loading="lazy" decoding="async">
+  <p data-su class="eb">Vision</p>
+  <h2 data-su style="--td:.1s" id="f-vision-h">To be the capital behind the foundations of the future.</h2>
+</section>
+
+<!-- 4 TEAM -->
+<section class="f-team" id="team" aria-labelledby="f-team-h">
+  <div class="f-team-h">
+    <div><p data-su class="eb">Team</p><h2 data-su style="--td:.08s" id="f-team-h">Built by operators.<br>Run as an institution.</h2></div>
+    <p data-su style="--td:.2s">Two Managing Partners lead every investment decision. A dedicated team runs operations, engineering, finance, partnerships and investor relations behind them.</p>
+  </div>
+  <div class="f-partners">
+    <article class="f-pc"><div class="ph"><div class="rv" data-src="img/v7/pramod-cut.png" data-alt="Pramod Dabir"></div></div>
+      <div class="meta"><div><h3>Pramod Dabir</h3><span class="role">Managing Partner</span></div><a href="index.html#team">View profile</a></div></article>
+    <article class="f-pc"><div class="ph"><div class="rv" data-src="img/v7/ravi-cut.png" data-alt="Ravi Chiruvolu" style="--d:.15s"></div></div>
+      <div class="meta"><div><h3>Ravi Chiruvolu</h3><span class="role">Managing Partner</span></div><a href="index.html#team">View profile</a></div></article>
+  </div>
+  <ul class="f-staff" id="fStaff">
+      <li class="f-sc fu" data-dept="Marketing and Communications" style="--td:0.00s"><div class="ph"><div class="rv" data-src="img/team/kavya-komna.png" data-alt="Kavya Komna"></div></div><h3>Kavya Komna</h3><span class="role">Marketing &amp; Communications</span></li>
+      <li class="f-sc fu" data-dept="Engineering" style="--td:0.06s"><div class="ph"><div class="rv" data-src="img/team/sai-bhargav-chevuru.png" data-alt="Sai Bhargav Chevuru"></div></div><h3>Sai Bhargav Chevuru</h3><span class="role">Engineering</span></li>
+      <li class="f-sc fu" data-dept="Marketing and Communications" style="--td:0.12s"><div class="ph"><div class="rv" data-src="img/team/deepika-kukkala.png" data-alt="Deepika Kukkala"></div></div><h3>Deepika Kukkala</h3><span class="role">Marketing &amp; Communications</span></li>
+      <li class="f-sc fu" data-dept="Operations" style="--td:0.18s"><div class="ph"><div class="rv" data-src="img/team/nidhi-vichare.png" data-alt="Nidhi Vichare"></div></div><h3>Nidhi Vichare</h3><span class="role">Operations</span></li>
+      <li class="f-sc fu" data-dept="Partnerships" style="--td:0.00s"><div class="ph"><div class="rv" data-src="img/team/srinjoy-ghosh.png" data-alt="Srinjoy Ghosh"></div></div><h3>Srinjoy Ghosh</h3><span class="role">Partnerships</span></li>
+      <li class="f-sc fu" data-dept="Founders Office" style="--td:0.06s"><div class="ph"><div class="rv" data-src="img/team/chethan-yelma.png" data-alt="Chethan Yelma"></div></div><h3>Chethan Yelma</h3><span class="role">Founder&rsquo;s Office</span></li>
+      <li class="f-sc fu" data-dept="Operations" style="--td:0.12s"><div class="ph"><div class="rv" data-src="img/team/subhan-sheikh.png" data-alt="Subhan Sheikh"></div></div><h3>Subhan Sheikh</h3><span class="role">Operations</span></li>
+      <li class="f-sc fu" data-dept="Engineering" style="--td:0.18s"><div class="ph"><div class="rv" data-src="img/team/manish-rasgania.png" data-alt="Manish Rasgania"></div></div><h3>Manish Rasgania</h3><span class="role">Engineering</span></li>
+      <li class="f-sc fu" data-dept="HR" style="--td:0.00s"><div class="ph"><div class="rv" data-src="img/team/venkat-battula.png" data-alt="Venkat Battula"></div></div><h3>Venkat Battula</h3><span class="role">HR</span></li>
+      <li class="f-sc fu" data-dept="Accounts" style="--td:0.06s"><div class="ph"><div class="rv" data-src="img/team/rohith-surabhi.png" data-alt="Rohith Kumar Surabhi"></div></div><h3>Rohith Kumar Surabhi</h3><span class="role">Accounts</span></li>
+      <li class="f-sc fu" data-dept="Investor Partnerships" style="--td:0.12s"><div class="ph"><div class="rv" data-src="img/team/vardhan-kale.png" data-alt="Vardhan Kale"></div></div><h3>Vardhan Kale</h3><span class="role">Investor Partnerships</span></li>
+      <li class="f-sc fu" data-dept="Finance" style="--td:0.18s"><div class="ph"><div class="rv" data-src="img/team/varun-bathina.png" data-alt="Varun Bathina"></div></div><h3>Varun Bathina</h3><span class="role">Finance</span></li>
+      <li class="f-sc fu" data-dept="Finance" style="--td:0.00s"><div class="ph"><div class="rv" data-src="img/team/prashant-polipaka.png" data-alt="Prashant Polipaka"></div></div><h3>Prashant Polipaka</h3><span class="role">Finance</span></li>
+  </ul>
+</section>
+
+<!-- 5 EXPERTISE -->
+<section class="f-exp" aria-labelledby="f-exp-h">
+  <p data-su class="eb">Expertise</p>
+  <h2 data-su style="--td:.08s" id="f-exp-h">What the team brings</h2>
+  <div class="f-exp-grid">
+    <article class="f-ec fu"><span class="no">01</span><h3>Operators, not only investors</h3><p>The partners have built and run companies, from NASA space robotics to a team scaled past 400 people.</p></article>
+    <article class="f-ec fu" style="--td:.06s"><span class="no">02</span><h3>A full cycle behind them.</h3><p>Thirty years of investing and company building, from the internet era to AI.</p></article>
+    <div class="f-ei"><div class="rv" data-src="img/orbit.webp" style="--d:.1s"></div></div>
+    <article class="f-ec fu" style="--td:.18s"><span class="no">03</span><h3>Tests before conviction.</h3><p>Every company is held to four questions: the size of the market, the strength of the moat, the record of the team, the price at entry. Most do not pass.</p></article>
+    <div class="f-ei"><div class="rv" data-src="img/aurora.webp"></div></div>
+    <article class="f-ec fu" style="--td:.06s"><span class="no">04</span><h3>A narrow mandate.</h3><p>Six sectors, studied continuously. What we learn, we publish.</p></article>
+    <article class="f-ec fu" style="--td:.12s"><span class="no">05</span><h3>Institutional process.</h3><p>Dedicated teams across operations, engineering, finance, partnerships and investor relations carry every closing and every report.</p></article>
+    <div class="f-ei"><div class="rv" data-src="img/v7/sx-space.jpg" style="--d:.15s"></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft" id="contact">
+  <div class="ft-top">
+    <a href="index.html" class="ft-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a>
+    <div class="ft-right">
+      <nav aria-label="Footer"><ul class="ft-nav"><li><a href="index.html">Home</a></li><li><a href="firm.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#sectors">Sectors</a></li><li><a href="insights.html">Insights</a></li></ul></nav>
+      <ul class="ft-legal" aria-label="Legal"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#disclosures">Disclosures</a></li></ul>
+      <a href="contact.html" class="ft-contact">Contact</a>
+    </div>
+  </div>
+  <section class="ft-disc" id="disclosures" aria-labelledby="disc-h">
+    <h2 id="disc-h">Important Disclosures</h2>
+    <div class="ft-cols fu">
+      <ol>
+        <li>Accredited investors only – Open Doors Partners accepts capital only from accredited investors as defined by U.S. SEC regulations. If unsure of status, consult a licensed adviser.</li>
+        <li>Rule 506(b) / no public solicitation – Offerings are private placements under Rule 506(b) of Regulation D, exempt from registration and not subject to public solicitation.</li>
+        <li>No offer to sell – This material is not an offer to sell or a solicitation to buy securities. Any offer is made only through a Private Placement Memorandum or similar definitive offering documents, which govern in all respects.</li>
+        <li>Investment risks – Private securities involve a high degree of risk, including loss of the entire investment; illiquidity and no public market; long holding periods with no certainty of exit; transfer restrictions; lack of diversification; reliance on portfolio-company management; dilution; and regulatory, competitive and market risks. Past performance is not a guarantee of future results.</li>
+        <li>Not financial advice – This content is not legal, financial or tax advice and should not be considered impartial investment advice given in a fiduciary capacity. Consult independent professionals before investing.</li>
+      </ol>
+      <ol start="6">
+        <li>SPV structure – Investments are structured through deal-specific Special Purpose Vehicles under a Delaware entity; each SPV invests in a single portfolio company on deal-specific terms.</li>
+        <li>IRA investments – Self-Directed IRA participation is subject to custodian eligibility and tax treatment; investors should confirm both with their adviser or custodian.</li>
+        <li>Forward-looking statements – Statements about potential returns or market opportunity are based on current expectations and assumptions subject to risks and uncertainties; actual results may differ materially. Potential-return scenarios are hypothetical and not guarantees.</li>
+        <li>No obligation to update – Information is as of the date indicated and may change without notice. Open Doors Partners assumes no obligation to update, revise or supplement it for later events or circumstances.</li>
+        <li>Adviser status – Open Doors Partners LLC is an investment adviser operating as an exempt reporting adviser. It files reports with the SEC as an exempt reporting adviser and is not registered as an investment adviser with the SEC.</li>
+      </ol>
+    </div>
+  </section>
+  <span class="ft-mark" aria-hidden="true">OPEN DOORS</span>
+</footer>
+
+<script>
+(function(){
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  // Vision video: muted inline autoplay, started from script too (some browsers ignore the attribute),
+  // and restarted whenever the section scrolls into view or the tab comes back
+  var vv=document.querySelector('.f-vision>video');if(vv){vv.muted=true;vv.defaultMuted=true;vv.setAttribute('muted','');vv.playsInline=true;
+  var vp=function(){if(!vv.paused)return;var p=vv.play();if(p&&p.catch)p.catch(function(){});};
+  vp();vv.addEventListener('loadeddata',vp);vv.addEventListener('canplay',vp);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)vp();},{threshold:.15}).observe(vv.parentNode);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&vv.paused)vp();});
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,function o(){if(vv.paused)vp();removeEventListener(ev,o);},{passive:true});});}
+  // hero photo eases in
+  requestAnimationFrame(function(){document.getElementById('fHero').classList.add('in');});
+  // team filter: dims people outside the chosen department (partners always stay)
+  // team filter pills removed 2026-12-11; this only runs if they come back
+  var pills=document.getElementById('fPills'),staff=[].slice.call(document.querySelectorAll('#fStaff .f-sc'));
+  if(pills)[].forEach.call(pills.querySelectorAll('.pill'),function(b){
+    b.addEventListener('click',function(){
+      [].forEach.call(pills.querySelectorAll('.pill'),function(p){p.setAttribute('aria-pressed',p===b?'true':'false');});
+      var d=b.textContent;staff.forEach(function(s){s.classList.toggle('dim',d!=='All'&&s.dataset.dept!==d);});
+    });
+  });
+  /* ---------- image reveal: three Shift strips per photo, once decoded and in view ---------- */
+  var rvs=[].slice.call(document.querySelectorAll('.rv'));
+  rvs.forEach(function(t){
+    var src=t.getAttribute('data-src'),alt=t.getAttribute('data-alt')||'',h='';
+    for(var k=0;k<3;k++)h+='<span class="strip"><b></b><img src="'+src+'" alt="'+(k===0?esc(alt):'')+'"'+(k?' aria-hidden="true"':'')+' decoding="async"></span>';
+    t.innerHTML='<div class="rv-in">'+h+'</div>';
+    if(!alt)t.setAttribute('aria-hidden','true');
+  });
+  function reveal(t){
+    if(t._rv)return;t._rv=1;
+    var img=t.querySelector('img'),go=function(){t.classList.add('in');};
+    if(img.complete&&img.naturalWidth)go();else{img.addEventListener('load',go,{once:true});img.addEventListener('error',go,{once:true});}
+  }
+
+  /* ---------- text slide-up: split [data-su] into masked lines (keeps inline <em>), re-split on resize ---------- */
+  var suEls=[].slice.call(document.querySelectorAll('[data-su]'));
+  function words(el){
+    var out=[];
+    [].forEach.call(el.childNodes,function(n){
+      if(n.nodeType===1&&n.tagName==='BR'){out.push('<br>');return;} // keep deliberate line breaks
+      var em=n.nodeType===1&&n.tagName==='EM';
+      (n.textContent||'').split(/\s+/).forEach(function(w){if(w)out.push(em?'<em>'+esc(w)+'</em>':esc(w));});
+    });
+    return out;
+  }
+  function split(el){
+    el.innerHTML=words(el).map(function(w){return w==='<br>'?w:'<span class="su-w"><span>'+w+'</span></span>';}).join(' ');
+  }
+  // stagger by visual line: words on the same line share a delay (only timing depends on this, never layout)
+  function lineIdx(el){
+    var last=null,li=-1;
+    [].forEach.call(el.querySelectorAll('.su-w'),function(w){
+      var t=w.offsetTop;if(last===null||t>last+4){li++;last=t;}
+      w.style.setProperty('--li',li);
+    });
+  }
+  suEls.forEach(split);
+  function idxAll(){suEls.forEach(lineIdx);}
+  idxAll();
+  document.fonts&&document.fonts.ready.then(idxAll);
+  var suT;addEventListener('resize',function(){clearTimeout(suT);suT=setTimeout(idxAll,150);});
+
+  var fus=[].slice.call(document.querySelectorAll('.fu'));
+  function check(){
+    var lim=innerHeight*.9,i,e;
+    for(i=0;i<suEls.length;i++){e=suEls[i];if(!e.hasAttribute('data-hold')&&!e.classList.contains('su-in')&&e.getBoundingClientRect().top<lim)e.classList.add('su-in');}
+    for(i=0;i<fus.length;i++){e=fus[i];if(!e.classList.contains('su-in')&&e.getBoundingClientRect().top<lim)e.classList.add('su-in');}
+    for(i=0;i<rvs.length;i++){e=rvs[i];if(!e._rv&&e.getBoundingClientRect().top<innerHeight*.85)reveal(e);}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
+  check();addEventListener('load',check);requestAnimationFrame(function(){requestAnimationFrame(check);});
+})();
+</script>
+<script>
+/* hero parallax: the hero picture drifts at 35% of scroll speed while the hero is on screen (CSS translate, so the intro zoom on transform still works) */
+(function(){var m=document.querySelector('[data-plx]');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var h=m.parentNode,t=false;m.style.willChange='translate';
+  function f(){t=false;var y=window.scrollY;if(y>h.offsetTop+h.offsetHeight)return;m.style.translate='0 '+(Math.max(0,y-h.offsetTop)*.35).toFixed(1)+'px';}
+  addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f);}},{passive:true});f();})();
+</script>
+<script>
+/* About and thesis: hovering an item redraws its icon */
+(function(){var items=document.querySelectorAll('.f-items>div');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  [].forEach.call(items,function(it){var busy=false;
+    it.addEventListener('mouseenter',function(){if(busy||!it.classList.contains('su-in'))return;busy=true;
+      it.classList.add('redraw-0');void it.offsetWidth;it.classList.remove('redraw-0');it.classList.add('redraw');
+      setTimeout(function(){it.classList.remove('redraw');busy=false;},1400);});});})();
+</script>
+</body>
+</html>
