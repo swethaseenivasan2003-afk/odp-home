@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · Open Doors Partners</title>
+<meta name="description" content="Answers to common questions about Open Doors Partners: who we are, how we invest, who can invest, and how to get in touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&display=swap">
+<style>
+/* Figma frame is 1440 wide with 60px side margins; sizes below scale from that */
+:root{
+  --mid:#09162D;--conv:#183159;--pblue:#73A8CA;--mist:#E8F4E9;--orange:#F47D20;--link:#265092;
+  --tile:#f1f2f5;--strip:#f4f9f6;
+  --sans:'Google Sans Flex',system-ui,sans-serif;
+  --g:clamp(20px,4.1667vw,60px);
+  --ease:cubic-bezier(.165,.84,.44,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#000;font-family:var(--sans);font-variation-settings:"GRAD" 0,"ROND" 0,"wdth" 100;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+h1,h2,h3,p{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* eyebrow: orange square + label */
+.eb{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:-.01em;color:var(--mid);text-transform:uppercase}
+.eb::before{content:"";width:16px;height:16px;background:var(--orange);flex:none}
+.eb.light{color:#fff}
+
+/* button: navy block, uppercase */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;min-width:143px;background:var(--mid);color:#fff;font-size:14px;line-height:1;text-transform:uppercase;transition:background .25s}
+.btn:hover{background:var(--conv)}
+.btn:focus-visible,.pill:focus-visible,.seg:focus-visible{outline:2px solid var(--pblue);outline-offset:3px}
+
+/* ---------- header ---------- */
+/* first three sections (header + hero, about, people) use an 80px side margin at 1440 (5.5556vw), 20px minimum */
+.hdr,.hero,.about,.tm,.pf{--g:clamp(20px,5.5556vw,80px)}
+/* header sits on the hero video (white), and scrolls away with it */
+.hdr{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;height:90px;padding:0 var(--g);background:transparent;color:#fff}
+.hdr-logo img{width:180px;height:auto}
+.nav{display:flex;gap:32px;margin-left:auto;font-size:16px;line-height:22.4px;color:#fff} /* links sit in the right corner */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+
+/* ---------- footer ---------- */
+.ft{background:#000;color:#fff;padding:64px 80px 120px}
+.ft-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.25)}
+.ft-logo img{width:165px;height:auto;margin-top:22px}
+.ft-right{display:flex;gap:0;align-items:flex-start}
+.ft-nav,.ft-legal{list-style:none;margin:0;padding:0}
+.ft-nav{display:flex;flex-direction:column;gap:24px;font-size:16px;width:183px}
+.ft-legal{display:flex;flex-direction:column;gap:20px;font-size:14px;color:rgba(255,255,255,.7);width:211px}
+.ft-nav a:hover,.ft-legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ft-contact{display:inline-flex;align-items:center;justify-content:center;width:117px;height:49px;background:#eee;color:#000;font-size:16px;transition:background .25s}
+.ft-contact:hover{background:#fff}
+.ft-disc{padding-top:32px}
+.ft-disc h2{font-weight:400;font-size:14px;letter-spacing:.06em;margin-bottom:20px}
+.ft-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ft-cols ol{margin:0;padding-left:26px;font-size:14px;line-height:21px;color:rgba(255,255,255,.78)}
+.ft-cols li{padding-left:4px}
+.ft-cols li+li{margin-top:14px}
+
+/* ---------- motion ---------- */
+.su-w{display:inline-block;vertical-align:top;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em} /* each word masked; text wraps naturally */
+.su-w>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease) calc(var(--td,0s) + var(--li,0) * .08s)}
+.su-in .su-w>span{transform:none}
+.fu{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) var(--td,0s),transform .8s var(--ease) var(--td,0s)}
+.fu.su-in{opacity:1;transform:none}
+
+
+/* ================= FAQ ================= */
+.fq,body .hdr{--g:clamp(20px,5.5556vw,80px)}
+body .hdr,body .hdr .nav{color:var(--mid)} /* light hero, so the header is dark */
+/* 1 hero: same ribbed blue light as Portfolio and Insights */
+.fq-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:clamp(400px,34vw,490px);padding:110px var(--g) 50px;
+  background:#fff url(img/v7/people-bg.jpg) no-repeat 50% 42%/max(198.3%,1100px) 190%}
+.fq-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to top,#fff,rgba(255,255,255,0));pointer-events:none}
+.fq-hero>*{position:relative;z-index:1}
+.fq-hero h1{max-width:900px;font-weight:400;font-size:clamp(40px,4.45vw,64px);line-height:1.05;letter-spacing:-.035em;color:#000;text-wrap:balance}
+.fq-hero .sub{text-wrap:balance;margin-top:clamp(14px,1.4vw,20px);max-width:520px;font-size:clamp(16px,1.25vw,18px);line-height:1.4;color:#1d2430}
+/* 2 topic list on the left (stays in view), questions on the right */
+.fq-body{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,820px);justify-content:space-between;gap:clamp(32px,6vw,100px);max-width:1440px;margin:0 auto;padding:clamp(48px,5.5vw,80px) var(--g) clamp(72px,8vw,120px)}
+.fq-toc{position:sticky;top:40px;align-self:start}
+.fq-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fq-toc a{display:block;padding:12px 0 12px 18px;border-left:2px solid #dfe3e8;font-size:16px;line-height:1.3;color:#4b5058;transition:color .25s,border-color .25s}
+.fq-toc a:hover{color:var(--mid)}
+.fq-toc a.on{color:var(--mid);border-color:var(--orange)}
+.fq-toc a:focus-visible,.fq summary:focus-visible,.fq-a a:focus-visible{outline:2px solid var(--pblue);outline-offset:3px}
+.fq-grp{scroll-margin-top:32px}
+.fq-grp+.fq-grp{margin-top:clamp(56px,5.6vw,80px)}
+.fq-grp h2{margin-bottom:clamp(14px,1.6vw,22px);font-weight:400;font-size:clamp(28px,2.5vw,36px);line-height:1.15;letter-spacing:-.02em;color:#000}
+.fq details{border-top:1px solid #d9dde3;scroll-margin-top:32px}
+.fq details:last-child{border-bottom:1px solid #d9dde3}
+.fq summary{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:22px 0;cursor:pointer;list-style:none}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary h3{font-weight:400;font-size:clamp(18px,1.39vw,20px);line-height:1.35;letter-spacing:-.01em;color:#000;transition:color .25s}
+.fq summary:hover h3{color:var(--link)}
+.fq summary i{position:relative;flex:none;width:16px;height:16px;margin-top:5px}
+.fq summary i::before,.fq summary i::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--mid);transition:transform .35s var(--ease)}
+.fq summary i::after{transform:rotate(90deg)}
+.fq details[open] summary i::after{transform:rotate(0)}
+.fq-a{max-width:68ch;padding:0 40px 28px 0;font-size:16px;line-height:1.6;color:#3d4552}
+.fq-a p+p,.fq-a p+ul,.fq-a ul+p{margin-top:12px}
+.fq-a ul{margin-bottom:0;padding-left:20px}
+.fq-a li+li{margin-top:4px}
+.fq-a a{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.fq-a a:hover{color:var(--mid)}
+.fq details[open] .fq-a{animation:fqIn .35s var(--ease)}
+@keyframes fqIn{from{opacity:0;transform:translateY(-6px)}}
+/* 3 still have a question */
+.fq-end{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(48px,5vw,72px) var(--g);background:var(--mist)}
+.fq-end h2{font-weight:300;font-size:clamp(32px,3.4vw,48px);line-height:1.1;letter-spacing:-.035em;color:#000}
+.fq-end p{margin-top:10px;font-size:18px;line-height:1.4;color:#1d2430}
+.fq-end .btn{flex:none}
+@media (max-width:1100px){.ft{padding:56px clamp(20px,4.1667vw,60px) 80px}}
+@media (max-width:860px){
+  .hdr-logo img{width:150px}
+  .fq-hero{min-height:340px;padding-bottom:36px;background-size:1100px 190%}
+  .fq-body{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:32px}
+  .fq-toc{position:static}
+  .fq-toc ul{flex-direction:row;flex-wrap:wrap;gap:10px}
+  .fq-toc a,.fq-toc a.on{padding:10px 16px;border:1px solid var(--mid);border-radius:100px;color:var(--mid)}
+  .fq-a{padding-right:0}
+  .fq-end{flex-direction:column;align-items:flex-start}
+  .ft-top{flex-direction:column}
+  .ft-right{flex-wrap:wrap;gap:32px}
+  .ft-cols{grid-template-columns:1fr;gap:14px}
+}
+/* footer wordmark */
+.ft{overflow:hidden}
+.ft-mark{display:block;width:max-content;margin-top:72px;font-weight:300;font-size:min(8.505vw,122.47px);line-height:1.134;letter-spacing:-.0252em;white-space:nowrap;background:linear-gradient(to bottom,#4a6580,#22313f 55%,#000);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .su-w>span,.fu{transform:none!important;opacity:1!important}
+}
+
+/* ---------- mobile menu: icon button + full-screen panel, up to 860px (2026-12-23) ---------- */
+.menu-btn{display:none}
+@media (max-width:860px){
+  .menu-btn{all:unset;box-sizing:border-box;position:relative;z-index:2;display:block;width:44px;height:44px;margin-right:-10px;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+  .menu-btn:focus-visible{outline:2px solid var(--pblue);outline-offset:2px}
+  .menu-btn i{position:absolute;left:10px;right:10px;top:21px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
+  .menu-btn i:nth-child(1){transform:translateY(-4px)}
+  .menu-btn i:nth-child(2){transform:translateY(4px)}
+  .hdr-logo{position:relative;z-index:2}
+  body .hdr .nav{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;gap:0;margin:0;padding:112px var(--g) 40px;overflow-y:auto;background:var(--mid);color:#fff;font-size:32px;line-height:1.2;letter-spacing:-.02em;
+    opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
+  body .hdr .nav a{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  body .hdr .nav a::after{display:none}
+  body .hdr .nav a.on{color:var(--pblue)}
+  .menu-open{overflow:hidden}
+  .menu-open body .hdr{color:#fff;z-index:60}
+  .menu-open body .hdr .nav{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s}
+  .menu-open .hdr-logo img{filter:brightness(0) invert(1)}
+  .menu-open .menu-btn i:nth-child(1){transform:rotate(45deg)}
+  .menu-open .menu-btn i:nth-child(2){transform:rotate(-45deg)}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a href="index.html" class="hdr-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup-ink.svg" alt="Open Doors Partners"></a>
+  <nav class="nav" id="mainNav" aria-label="Main">
+    <a href="firm.html">The Firm</a>
+    <!-- <a href="index.html#sectors">The Future</a> hidden from the nav 2026-12-11 -->
+    <a href="portfolio.html">Portfolio</a>
+    <a href="insights.html">Insights</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><i></i><i></i></button>
+</header>
+
+<main id="top" class="fq">
+<section class="fq-hero" aria-labelledby="fq-h1">
+  <h1 id="fq-h1" data-su style="--td:.15s">Frequently asked questions</h1>
+  <p class="sub" data-su style="--td:.35s">Who we are, how we invest, and how to reach us.</p>
+</section>
+
+<div class="fq-body">
+  <nav class="fq-toc" aria-label="Topics"><ul><li><a href="#about">About the firm</a></li><li><a href="#invest">How we invest</a></li><li><a href="#investors">For investors</a></li><li><a href="#contact">Getting in touch</a></li></ul></nav>
+  <div>
+    <section class="fq-grp" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About the firm</h2>
+      <details id="what-is-open-doors-partners"><summary><h3>What is Open Doors Partners?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Open Doors Partners (ODP) invests in late-stage private companies. We back the businesses that the next generation of AI, energy, space, defense and finance is being built on. The firm was founded in 2017 and is based in Silicon Valley.</p></div></details>
+      <details id="where-are-you-based"><summary><h3>Where are you based?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>We are based in Silicon Valley, with offices in San Francisco, London and Hyderabad.</p></div></details>
+      <details id="who-leads-the-firm"><summary><h3>Who leads the firm?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Our two Managing Partners, Pramod Dabir and Ravi Chiruvolu, lead every investment decision. A dedicated team runs operations, engineering, finance, partnerships and investor relations behind them.</p><p><a href="firm.html">Meet the team</a></p></div></details>
+      <details id="is-open-doors-partners-registered-with-the-sec"><summary><h3>Is Open Doors Partners registered with the SEC?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Open Doors Partners LLC is an investment adviser operating as an exempt reporting adviser. It files reports with the SEC as an exempt reporting adviser and is not registered as an investment adviser with the SEC.</p></div></details>
+    </section>
+    <section class="fq-grp" id="invest" aria-labelledby="invest-h">
+      <h2 id="invest-h">How we invest</h2>
+      <details id="which-sectors-do-you-invest-in"><summary><h3>Which sectors do you invest in?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>We focus on six sectors:</p><ul><li>Space</li><li>AI</li><li>Physical AI</li><li>Compute and energy</li><li>Security</li><li>Fintech</li></ul></div></details>
+      <details id="what-stage-of-company-do-you-back"><summary><h3>What stage of company do you back?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Private companies from growth to late stage.</p></div></details>
+      <details id="how-do-you-decide-what-to-invest-in"><summary><h3>How do you decide what to invest in?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>We hold every company to four questions: the size of the market, the strength of the moat, the record of the team, and the price at entry. We pass on most opportunities.</p></div></details>
+      <details id="how-are-investments-structured"><summary><h3>How are investments structured?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Investments are made through deal-specific Special Purpose Vehicles (SPVs) under a Delaware entity. Each SPV invests in a single portfolio company, on terms specific to that deal.</p></div></details>
+      <details id="which-companies-are-in-your-portfolio"><summary><h3>Which companies are in your portfolio?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>You can see representative investments on our <a href="portfolio.html">portfolio page</a>. They were chosen using the objective criterion of sector and investment-type breadth. This is not a complete list, a recommendation, or an indication that the investments shown were profitable. Not all investments have been profitable. A complete list is available on request.</p></div></details>
+    </section>
+    <section class="fq-grp" id="investors" aria-labelledby="investors-h">
+      <h2 id="investors-h">For investors</h2>
+      <details id="who-can-invest-with-open-doors-partners"><summary><h3>Who can invest with Open Doors Partners?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>We accept capital only from accredited investors, as defined by U.S. SEC regulations. If you are not sure whether you qualify, please speak to a licensed adviser.</p></div></details>
+      <details id="is-this-website-an-offer-to-invest"><summary><h3>Is this website an offer to invest?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>No. Nothing on this website is an offer to sell, or a solicitation to buy, securities. Our offerings are private placements under Rule 506(b) of Regulation D and are not subject to public solicitation. Any offer is made only through a Private Placement Memorandum or similar definitive offering documents, which govern in all respects.</p></div></details>
+      <details id="what-are-the-risks"><summary><h3>What are the risks?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Private securities involve a high degree of risk, including the loss of your entire investment. Other risks include:</p><ul><li>illiquidity and no public market</li><li>long holding periods, with no certainty of exit</li><li>transfer restrictions</li><li>lack of diversification</li><li>reliance on portfolio-company management</li><li>dilution</li><li>regulatory, competitive and market risks</li></ul><p>Past performance is not a guarantee of future results. Please read our <a href="#disclosures">Important Disclosures</a>.</p></div></details>
+      <details id="can-i-invest-through-an-ira"><summary><h3>Can I invest through an IRA?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Taking part through a Self-Directed IRA depends on custodian eligibility and tax treatment. Please confirm both with your adviser or custodian.</p></div></details>
+      <details id="do-you-give-investment-legal-or-tax-advice-here"><summary><h3>Do you give investment, legal or tax advice here?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>No. The content on this website is not legal, financial or tax advice, and should not be considered impartial investment advice given in a fiduciary capacity. Please consult independent professionals before investing.</p></div></details>
+    </section>
+    <section class="fq-grp" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Getting in touch</h2>
+      <details id="i-am-a-founder-how-do-i-reach-you"><summary><h3>I am a founder. How do I reach you?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Send us a short note through our <a href="contact.html">contact page</a> and choose “Founders”, so we know who is writing.</p></div></details>
+      <details id="how-do-i-ask-a-question-that-is-not-answered-here"><summary><h3>How do I ask a question that is not answered here?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>Email <a href="mailto:contact@opendoorspartners.com">contact@opendoorspartners.com</a> or use the form on our <a href="contact.html">contact page</a>.</p></div></details>
+      <details id="where-can-i-read-your-research"><summary><h3>Where can I read your research?</h3><i aria-hidden="true"></i></summary><div class="fq-a"><p>We publish what we learn about our sectors, and the private markets around them, on the <a href="insights.html">Insights page</a>.</p></div></details>
+    </section>
+  </div>
+</div>
+
+<section class="fq-end" aria-labelledby="fq-end-h">
+  <div><h2 id="fq-end-h">Still have a question?</h2><p>We’d love to hear from you.</p></div>
+  <a href="contact.html" class="btn">Contact us</a>
+</section>
+</main>
+
+<footer class="ft" id="contact">
+  <div class="ft-top">
+    <a href="index.html" class="ft-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a>
+    <div class="ft-right">
+      <nav aria-label="Footer"><ul class="ft-nav"><li><a href="index.html">Home</a></li><li><a href="firm.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#sectors">Sectors</a></li><li><a href="insights.html">Insights</a></li><li><a href="faq.html" aria-current="page">FAQ</a></li></ul></nav>
+      <ul class="ft-legal" aria-label="Legal"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#disclosures">Disclosures</a></li></ul>
+      <a href="contact.html" class="ft-contact">Contact</a>
+    </div>
+  </div>
+  <section class="ft-disc" id="disclosures" aria-labelledby="disc-h">
+    <h2 id="disc-h">Important Disclosures</h2>
+    <div class="ft-cols fu">
+      <ol>
+        <li>Accredited investors only – Open Doors Partners accepts capital only from accredited investors as defined by U.S. SEC regulations. If unsure of status, consult a licensed adviser.</li>
+        <li>Rule 506(b) / no public solicitation – Offerings are private placements under Rule 506(b) of Regulation D, exempt from registration and not subject to public solicitation.</li>
+        <li>No offer to sell – This material is not an offer to sell or a solicitation to buy securities. Any offer is made only through a Private Placement Memorandum or similar definitive offering documents, which govern in all respects.</li>
+        <li>Investment risks – Private securities involve a high degree of risk, including loss of the entire investment; illiquidity and no public market; long holding periods with no certainty of exit; transfer restrictions; lack of diversification; reliance on portfolio-company management; dilution; and regulatory, competitive and market risks. Past performance is not a guarantee of future results.</li>
+        <li>Not financial advice – This content is not legal, financial or tax advice and should not be considered impartial investment advice given in a fiduciary capacity. Consult independent professionals before investing.</li>
+      </ol>
+      <ol start="6">
+        <li>SPV structure – Investments are structured through deal-specific Special Purpose Vehicles under a Delaware entity; each SPV invests in a single portfolio company on deal-specific terms.</li>
+        <li>IRA investments – Self-Directed IRA participation is subject to custodian eligibility and tax treatment; investors should confirm both with their adviser or custodian.</li>
+        <li>Forward-looking statements – Statements about potential returns or market opportunity are based on current expectations and assumptions subject to risks and uncertainties; actual results may differ materially. Potential-return scenarios are hypothetical and not guarantees.</li>
+        <li>No obligation to update – Information is as of the date indicated and may change without notice. Open Doors Partners assumes no obligation to update, revise or supplement it for later events or circumstances.</li>
+        <li>Adviser status – Open Doors Partners LLC is an investment adviser operating as an exempt reporting adviser. It files reports with the SEC as an exempt reporting adviser and is not registered as an investment adviser with the SEC.</li>
+      </ol>
+    </div>
+  </section>
+  <span class="ft-mark" aria-hidden="true">OPEN DOORS PARTNERS</span>
+</footer>
+
+<script>
+(function(){
+  /* text slides up word by word, like the other pages (line breaks follow the layout) */
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  var suEls=[].slice.call(document.querySelectorAll('[data-su]')),fus=[].slice.call(document.querySelectorAll('.fu'));
+  suEls.forEach(function(el){el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){return '<span class="su-w"><span>'+esc(w)+'</span></span>';}).join(' ');});
+  function lines(){suEls.forEach(function(el){var last=null,li=-1;[].forEach.call(el.querySelectorAll('.su-w'),function(w){var t=w.offsetTop;if(last===null||t>last+4){li++;last=t;}w.style.setProperty('--li',li);});});}
+  lines();if(document.fonts)document.fonts.ready.then(lines);
+  function check(){suEls.concat(fus).forEach(function(e){if(!e.classList.contains('su-in')&&e.getBoundingClientRect().top<innerHeight*.9)e.classList.add('su-in');});}
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);requestAnimationFrame(function(){requestAnimationFrame(check);});
+
+  /* topic list: marks the topic being read */
+  var links=[].slice.call(document.querySelectorAll('.fq-toc a')),groups=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var k=0;groups.forEach(function(g,i){if(g.getBoundingClientRect().top<innerHeight*.35)k=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  }
+  addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+
+  /* a link to one question (faq.html#who-can-invest-with-open-doors-partners) opens it */
+  function openHash(){var d=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView();}}
+  openHash();addEventListener('hashchange',openHash);
+
+  /* footer wordmark: always as wide as the footer's content */
+  var mk=document.querySelector('.ft-mark');
+  function fitMark(){mk.style.fontSize='';var room=document.querySelector('.ft-top').clientWidth;mk.style.fontSize=parseFloat(getComputedStyle(mk).fontSize)*room/mk.offsetWidth+'px';}
+  fitMark();addEventListener('resize',fitMark);if(document.fonts)document.fonts.ready.then(fitMark);
+})();
+</script>
+<script>
+/* mobile menu: opens and closes the full-screen panel */
+(function(){
+  var b=document.getElementById('menuBtn'),n=document.getElementById('mainNav'),r=document.documentElement,mq=matchMedia('(max-width:860px)');
+  function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  function isOpen(){return r.classList.contains('menu-open');}
+  b.addEventListener('click',function(){set(!isOpen());});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.querySelector('.hdr-logo').addEventListener('click',function(){set(false);});
+  addEventListener('keydown',function(e){
+    if(!isOpen())return;
+    if(e.key==='Escape'){set(false);b.focus();}
+    if(e.key==='Tab'){ // keep the keyboard inside the open menu
+      var f=[document.querySelector('.hdr-logo')].concat([].slice.call(n.querySelectorAll('a')),b),i=f.indexOf(document.activeElement);
+      e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+    }
+  });
+  mq.addEventListener('change',function(){if(!mq.matches)set(false);});
+  addEventListener('pageshow',function(e){if(e.persisted)set(false);}); // back button: page returns with the menu closed
+})();
+</script>
+</body>
+</html>
