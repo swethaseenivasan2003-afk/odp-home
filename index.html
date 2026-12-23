@@ -54,7 +54,7 @@ h1,h2,h3,p{margin:0}
 .h1{max-width:931px;font-weight:400;font-size:clamp(38px,4.444vw,64px);line-height:1.2;letter-spacing:-.031em;text-wrap:balance}
 /* text on the video, in two phases that swap with the footage: A = heading + subtext, B = caption once the Earth rises */
 .hv-text{position:absolute;left:var(--g);right:var(--g);bottom:clamp(100px,13vh,140px);z-index:2}
-.hv-a{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,2vw,40px)}
+.hv-a{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,1.67vw,24px)} /* subtext sits under the heading */
 .hero-sub{flex:none;white-space:nowrap;font-size:clamp(14px,1.04vw,16px);line-height:1.5;color:rgba(255,255,255,.82);padding-bottom:.5em}
 .hv-b{position:absolute;left:0;bottom:0;max-width:600px;font-weight:300;font-size:clamp(28px,2.917vw,42px);line-height:1.2;letter-spacing:-.045em} /* Figma 571:70 */
 .hv-a,.hv-b{pointer-events:none}
@@ -74,7 +74,10 @@ h1,h2,h3,p{margin:0}
 .lg-set{position:absolute;inset:0;display:flex;align-items:center;gap:clamp(36px,6.1vw,88px);padding:0 var(--g);list-style:none;margin:0}
 .lg-set li{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i)*60ms)}
 .lg-set.on li{opacity:1;transform:none;transition-delay:calc(var(--i)*70ms + 200ms)}
-.lg-set img{height:var(--h);width:auto}
+.lg-set img{height:var(--h);width:auto;max-width:none}
+.lg-set.many{gap:clamp(22px,2.9vw,52px)} /* 6+ logos: tighter, so the row clears the label on the right */
+.lg-set:not(.on){pointer-events:none} /* only the visible row can be swiped */
+@media (max-width:1100px){.strip-tag{display:none!important}}
 .wm{font-weight:600;font-size:19px;letter-spacing:-.02em;color:#000;opacity:.88}  /* text stand-in where we have no logo file */
 .strip-tag{position:absolute;right:var(--g);top:50%;transform:translateY(-50%);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(9,22,45,.45)}
 
@@ -148,9 +151,9 @@ h1,h2,h3,p{margin:0}
 .tile .wm{font-size:clamp(15px,1.25vw,18px);font-weight:600;letter-spacing:-.01em;text-align:center;padding:0 10px}
 .tile.empty{pointer-events:none}
 /* official files drawn for dark backgrounds: Foundation and the white wordmarks go dark, Atoms' tan is deepened for contrast */
-.tile img.inv{filter:invert(1)}
-.tile img.ink{filter:brightness(0)}
-.tile img.deep{filter:brightness(.62) saturate(1.2)}
+.tile img.inv,.lg-set img.inv{filter:invert(1)}
+.tile img.ink,.lg-set img.ink{filter:brightness(0)}
+.tile img.deep,.lg-set img.deep{filter:brightness(.62) saturate(1.2)}
 .tile:hover,.tile:focus-within{z-index:5;background:#fff;box-shadow:0 0 0 1px var(--mid),0 14px 30px -14px rgba(9,22,45,.35)}
 /* while one tile is hovered, the rest step back */
 .pf-grid:has(.tile:not(.more):not(.dim):hover) .tile:not(:hover),
@@ -319,7 +322,9 @@ h1,h2,h3,p{margin:0}
   .seg .lbl{font-size:13px}
   #strip{height:64px}
   .hero-v{height:calc(100vh - 64px);height:calc(100svh - 64px)}
-  .lg-set{gap:28px}
+  .lg-set,.lg-set.many{gap:28px;overflow-x:auto;scrollbar-width:none}
+  .lg-set::-webkit-scrollbar{display:none}
+  .lg-set li{flex:none}
   .lg-set img{height:calc(var(--h)*.8)}
   .about{min-height:0}
   .strip-tag{display:none}
@@ -331,13 +336,88 @@ h1,h2,h3,p{margin:0}
   .sx-grid{grid-template-columns:1fr}
   .ins-grid{grid-template-columns:1fr}
   .ins-head{flex-direction:column;align-items:flex-start;margin-bottom:40px}
-  .lg-set{overflow-x:auto;scrollbar-width:none}
-  .lg-set::-webkit-scrollbar{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
   .su-w>span,.fu{transform:none!important;opacity:1!important}
   .rv .strip b{display:none}.rv .strip img{clip-path:none!important;transform:none!important}
+}
+/* ---------- mobile menu: icon button + full-screen panel, up to 860px (2026-12-23) ---------- */
+.menu-btn{display:none}
+@media (max-width:860px){
+  .menu-btn{all:unset;box-sizing:border-box;position:relative;z-index:2;display:block;width:44px;height:44px;margin-right:-10px;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+  .menu-btn:focus-visible{outline:2px solid var(--pblue);outline-offset:2px}
+  .menu-btn i{position:absolute;left:10px;right:10px;top:21px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
+  .menu-btn i:nth-child(1){transform:translateY(-4px)}
+  .menu-btn i:nth-child(2){transform:translateY(4px)}
+  .hdr-logo{position:relative;z-index:2}
+  .pc-h{flex-wrap:wrap}.pc-h strong{min-width:0}.pc-h .ps{margin-left:0;width:100%;text-align:left} /* sector goes under the name, so the card never makes the page wider than the phone */
+  body .hdr .nav{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;gap:0;margin:0;padding:112px var(--g) 40px;overflow-y:auto;background:var(--mid);color:#fff;font-size:32px;line-height:1.2;letter-spacing:-.02em;
+    opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
+  body .hdr .nav a{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  body .hdr .nav a::after{display:none}
+  body .hdr .nav a.on{color:var(--pblue)}
+  .menu-open{overflow:hidden}
+  .menu-open body .hdr{color:#fff;z-index:60}
+  .menu-open body .hdr .nav{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s}
+  .menu-open .hdr-logo img{filter:brightness(0) invert(1)}
+  .menu-open .menu-btn i:nth-child(1){transform:rotate(45deg)}
+  .menu-open .menu-btn i:nth-child(2){transform:rotate(-45deg)}
+}
+
+/* ================= HOMEPAGE UPDATE (Figma 630:5557, 2026-12-23) ================= */
+/* 2 about firm: statement on the left, Bay Area map on the right */
+.af{--g:clamp(20px,5.5556vw,80px);position:relative;min-height:clamp(620px,55.6vw,860px);padding:clamp(64px,7.1vw,102px) var(--g) 60px;background:#fff;overflow:hidden}
+.af-txt{position:relative;z-index:1;width:min(56.4vw,872px)}
+.af-p{margin-top:clamp(18px,2vw,30px);font-weight:500;font-size:clamp(26px,3.056vw,48px);line-height:1.12;letter-spacing:-.0155em;color:#000}
+.af-p em{font-style:normal;color:var(--orange)}
+.af-map{position:absolute;right:0;top:clamp(30px,4.4vw,70px);width:clamp(330px,38.4vw,600px);height:auto}
+/* 3 who we are */
+.about em{color:var(--conv)}
+.about h2{margin-top:25px;font-weight:500;letter-spacing:-.0255em}
+.about .creds{font-size:clamp(14px,1.25vw,18px);letter-spacing:.015em}
+.eb{gap:4px}.eb::before{margin-right:4px} /* one normal space between the label's words */
+/* 4 founders: one panel made of three gradient strips; Pramod stands in front of Ravi */
+.tm{padding-bottom:clamp(48px,5.4vw,78px)}
+.duo{position:relative;max-width:1440px;margin:0 auto;aspect-ratio:1280/557;overflow:hidden;background:
+  linear-gradient(100deg,#A5CDE4 0%,#D2E5F3 60%,#F3F9F6 100%) right/18.3% 100% no-repeat,
+  linear-gradient(100deg,#8CB8D2 0%,#BFDCEA 55%,#EAF7F1 100%) 73.2% 0/31.7% 100% no-repeat,
+  linear-gradient(97deg,#5E80A5 0%,#A5C8DE 48%,#EAF7EE 100%) left/50% 100% no-repeat}
+.duo-p{position:absolute;top:0;bottom:0;width:50%;outline:none}
+.duo-p:nth-child(1){left:0;z-index:2}
+.duo-p:nth-child(2){right:0;z-index:1}
+.duo-ph{position:absolute;height:auto;pointer-events:none;max-width:none}
+.duo-p:nth-child(1) .duo-ph{left:-9.86%;top:5.1%;width:153.7%}
+.duo-p:nth-child(2) .duo-ph{left:-35.9%;top:8.1%;width:147.5%}
+.duo-bar{position:absolute;bottom:0;width:58.75%;min-height:20.8%;box-sizing:border-box;padding:clamp(14px,1.8vw,26px) clamp(14px,1.7vw,24px);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .4s var(--ease)}
+.duo-p:nth-child(1) .duo-bar{left:0}
+.duo-p:nth-child(2) .duo-bar{right:0}
+.duo-bar h3{font-weight:400;font-size:clamp(20px,2.222vw,32px);line-height:1.15;letter-spacing:-.025em;color:#000}
+.duo-bar span{display:block;margin-top:4px;font-size:clamp(14px,1.389vw,20px);line-height:1.25;letter-spacing:-.01em;color:#3a424c}
+.duo-bio{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .3s var(--ease)}
+.duo-bio p{overflow:hidden;min-height:0;font-size:clamp(13px,1.11vw,16px);line-height:1.5;color:#1d2430}
+.duo-bio p::before{content:"";display:block;height:14px}
+.duo-p:hover .duo-bar,.duo-p:focus .duo-bar{background:rgba(255,255,255,.86)}
+.duo-p:hover .duo-bio,.duo-p:focus .duo-bio{grid-template-rows:1fr;opacity:1}
+.duo-p:focus-visible .duo-bar{outline:2px solid var(--conv);outline-offset:-2px}
+/* 5 portfolio: same six sectors as the hero, note under the grid */
+.pills .pill{min-width:47px}
+.pf-note{max-width:905px;margin-top:clamp(28px,4.7vw,68px);font-size:clamp(14px,1.25vw,18px);line-height:1.37;color:rgba(29,36,48,.5)}
+/* footer wordmark */
+.ft{overflow:hidden}
+.ft-mark{display:block;width:max-content;margin-top:72px;font-weight:300;font-size:min(8.505vw,122.47px);line-height:1.134;letter-spacing:-.0252em;white-space:nowrap;background:linear-gradient(to bottom,#4a6580,#22313f 55%,#000);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+@media (max-width:860px){
+  .af{min-height:0;padding-bottom:0}
+  .af-txt{width:auto}
+  .af-map{position:relative;top:0;right:auto;display:block;width:min(100%,460px);margin:8px auto 0}
+  .duo{aspect-ratio:auto;background:none;display:grid;gap:28px;overflow:visible}
+  .duo-p,.duo-p:nth-child(n){position:relative;left:auto;right:auto;width:auto;overflow:hidden;padding-top:86%;background:linear-gradient(97deg,#5E80A5 0%,#A5C8DE 48%,#EAF7EE 100%)}
+  .duo-p:nth-child(2){background:linear-gradient(100deg,#8CB8D2 0%,#BFDCEA 55%,#EAF7F1 100%)}
+  .duo-p:nth-child(1) .duo-ph{left:-43%;top:12px;width:176%}
+  .duo-p:nth-child(2) .duo-ph{left:-41%;top:12px;width:176%}
+  .duo-bar{position:relative;width:auto;min-height:0;padding:18px 20px 22px;background:rgba(255,255,255,.86)}
+  .duo-bio{grid-template-rows:1fr;opacity:1}
+  .duo-bio p{font-size:15px}
 }
 </style>
 </head>
@@ -345,13 +425,14 @@ h1,h2,h3,p{margin:0}
 
 <header class="hdr">
   <a href="#top" class="hdr-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a>
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" id="mainNav" aria-label="Main">
     <a href="firm.html">The Firm</a>
     <!-- <a href="#sectors">The Future</a> hidden from the nav 2026-12-11 -->
     <a href="portfolio.html">Portfolio</a>
     <a href="insights.html">Insights</a>
     <a href="contact.html">Contact</a>
   </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><i></i><i></i></button>
 </header>
 
 <main id="top">
@@ -359,20 +440,20 @@ h1,h2,h3,p{margin:0}
 <section class="hero" aria-labelledby="h1">
   <div class="hero-v">
     <video id="heroVid" data-plx autoplay muted loop playsinline preload="auto" poster="img/earth-limb.webp">
-      <!-- hero banner video (v6, 2026-12-22; 1080p web encode): Earth intro, Space, AI core, Physical AI lab, Compute and energy, drone (Security), Fintech -->
-      <source src="video/hero-banner-v6.mp4" type="video/mp4">
+      <!-- hero banner video (v8, 2026-12-23, blue AI orb and high-quality fintech city; 1080p web encode): Earth intro, Space, AI core, Physical AI lab, Compute and energy, drone (Security), Fintech -->
+      <source src="video/hero-banner-v8.mp4" type="video/mp4">
     </video>
     <div class="hv-text">
       <div class="hv-a" id="hvA">
         <h1 class="h1" id="h1" data-su data-hold style="--td:.3s">Open Doors Partners backs the systems the future will depend on.</h1>
         <p class="hero-sub" data-su data-hold style="--td:.6s">Understand the systems that constrain the future,<br> and you see where the world is going first.</p>
       </div>
-      <!-- captions in chapter order; AI and Physical AI share one caption (see CAP in the script).
- -->
+      <!-- captions in chapter order, one per chapter (see CAP in the script) -->
       <p class="hv-b" id="hvB" data-su data-hold>Space stops being a destination and opens for business.</p>
+      <p class="hv-b" data-su data-hold>Intelligence becomes infrastructure and everything gets rewired.</p>
       <p class="hv-b" data-su data-hold>Intelligence gets a body and the physical world becomes programmable.</p>
       <p class="hv-b" data-su data-hold>The bottleneck shifts from chips to power and energy becomes the race that matters.</p>
-      <p class="hv-b" data-su data-hold>Security goes autonomous and seeing first becomes the advantage.</p>
+      <p class="hv-b" data-su data-hold>Defence goes autonomous and seeing first becomes the advantage.</p>
       <p class="hv-b" data-su data-hold>Money becomes software and capital moves at internet speed.</p>
     </div>
     <div class="plines fu" style="--td:.6s" id="plines" role="group" aria-label="Industries"><!-- built by the script --></div>
@@ -380,7 +461,16 @@ h1,h2,h3,p{margin:0}
   <div class="strip" id="strip" aria-live="polite"><!-- logo sets, built by the script --></div>
 </section>
 
-<!-- 2 ABOUT (Figma 571:106) -->
+<!-- 2 ABOUT FIRM (Figma 630:5557, 2026-12-23) -->
+<section class="af" id="firm" aria-label="About the firm">
+  <div class="af-txt">
+    <p data-su class="eb">About firm</p>
+    <p class="af-p" data-su style="--td:.1s">Based in Silicon Valley, with offices in San Francisco, London and Hyderabad and <em>$400M+</em> in assets under management, ODP brings more than <em>50 years</em> of relationships across the ecosystem where the next economy is taking shape.</p>
+  </div>
+  <img class="af-map fu" style="--td:.25s" src="img/v7/about-map.webp" width="1120" height="1390" alt="Map of the San Francisco Bay Area with San Francisco highlighted in orange" loading="lazy" decoding="async">
+</section>
+
+<!-- 3 WHO WE ARE (Figma 571:106) -->
 <div class="ab-band">
 <section class="about" id="about" aria-labelledby="about-h">
   <div class="about-txt">
@@ -390,26 +480,22 @@ h1,h2,h3,p{margin:0}
   </div>
 </section>
 
-<!-- 3 TEAM (Figma 571:111) -->
+<!-- 4 TEAM: both founders in one panel (Figma 630:5557). Hover, focus or tap opens the bio inside the name bar -->
 <section class="tm" id="team" aria-label="The people">
-  <div class="tm-in">
-    <div class="tm-grid">
-      <article class="tm-card" tabindex="0">
-        <div class="tm-ph"><div class="rv" data-src="img/v7/pramod-cut.png" data-alt="Pramod Dabir"></div></div>
-        <div class="tm-bar"><h3>Pramod Dabir</h3><span>MANAGING PARTNER</span></div>
-        <div class="tm-hover"><h3>Pramod Dabir</h3><span class="role">MANAGING PARTNER</span><p>Founded ODP in 2017. Goldman Sachs and TA Associates, then operating leadership. Scaled West Agile Labs to more than 400 people and a private equity-backed exit.</p><div class="tm-foot"><a href="#team" class="btn">Read more<span class="sr-only"> about Pramod Dabir</span></a><svg class="mk" viewBox="0 0 36 33" aria-hidden="true"><path d="M6.43 0H0v32.55h6.43zM17.87 0h-6.43v32.55h6.43zM29.32 0h-6.43v10.66h6.43zM29.32 21.9h-6.43v10.65h6.43zM35.74 10.66h-6.43v11.24h6.43z"/></svg></div></div>
-      </article>
-      <article class="tm-card" tabindex="0">
-        <div class="tm-ph"><div class="rv" data-src="img/v7/ravi-cut.png" data-alt="Ravi Chiruvolu" style="--d:.15s"></div></div>
-        <div class="tm-bar"><h3>Ravi Chiruvolu</h3><span>MANAGING PARTNER</span></div>
-        <div class="tm-hover"><h3>Ravi Chiruvolu</h3><span class="role">MANAGING PARTNER</span><p>NASA space robotics. Thirty years investing and building companies. General Partner at Alta Partners, Managing Director at Charter Venture Capital. MIT engineering degrees and a Harvard MBA.</p><div class="tm-foot"><a href="#team" class="btn">Read more<span class="sr-only"> about Ravi Chiruvolu</span></a><svg class="mk" viewBox="0 0 36 33" aria-hidden="true"><path d="M6.43 0H0v32.55h6.43zM17.87 0h-6.43v32.55h6.43zM29.32 0h-6.43v10.66h6.43zM29.32 21.9h-6.43v10.65h6.43zM35.74 10.66h-6.43v11.24h6.43z"/></svg></div></div>
-      </article>
-    </div>
+  <div class="duo">
+    <article class="duo-p" tabindex="0">
+      <img class="duo-ph fu" src="img/v7/pramod-cut.png" width="1200" height="675" alt="Pramod Dabir" decoding="async">
+      <div class="duo-bar"><h3>Pramod Dabir</h3><span>Managing Partner</span><div class="duo-bio"><p>Founded ODP in 2017. Goldman Sachs and TA Associates, then operating leadership. Scaled West Agile Labs to more than 400 people and a private equity-backed exit.</p></div></div>
+    </article>
+    <article class="duo-p" tabindex="0">
+      <img class="duo-ph fu" style="--td:.12s" src="img/v7/ravi-cut.png" width="1200" height="675" alt="Ravi Chiruvolu" decoding="async">
+      <div class="duo-bar"><h3>Ravi Chiruvolu</h3><span>Managing Partner</span><div class="duo-bio"><p>NASA space robotics. Thirty years investing and building companies. General Partner at Alta Partners, Managing Director at Charter Venture Capital. MIT engineering degrees and a Harvard MBA.</p></div></div>
+    </article>
   </div>
 </section>
 </div>
 
-<!-- 4 PORTFOLIO (Figma 571:135) -->
+<!-- 5 PORTFOLIO (Figma 571:135) -->
 <section class="pf" id="portfolio" aria-labelledby="pf-h">
   <div class="sec-head">
     <h2 data-su style="--td:.08s" id="pf-h">A Closer Look at Portfolio</h2>
@@ -419,9 +505,10 @@ h1,h2,h3,p{margin:0}
     <ul class="pf-grid" id="pfGrid"><!-- built by the script --></ul>
     <div class="pf-side fu" style="--td:.2s" id="pfSide" aria-hidden="true"></div>
   </div>
+  <p class="pf-note">Selection criteria: representative investments chosen using the objective criterion of sector and investment-type breadth. This is not a complete list, a recommendation, or an indication that the investments shown were profitable. Not all investments have been profitable. A complete list is available on request.</p>
 </section>
 
-<!-- 5 SECTORS (Figma 571:210) -->
+<!-- 6 SECTORS (Figma 571:210) -->
 <section class="sx" id="sectors" aria-labelledby="sx-h">
   <div class="sx-bg" aria-hidden="true"></div>
   <div class="sx-intro">
@@ -432,20 +519,20 @@ h1,h2,h3,p{margin:0}
   </div>
   <div class="sx-grid">
     <div class="sx-img" style="grid-column:4;grid-row:1"><div class="rv" data-src="img/v7/sx-intel.jpg"></div></div>
-    <article class="sx-card" style="grid-column:5;grid-row:1"><span class="no fu" aria-hidden="true">01.</span><h3 data-su style="--td:.1s">Intelligence</h3><p data-su style="--td:.2s">Artificial intelligence</p></article>
-    <article class="sx-card" style="grid-column:2;grid-row:2"><span class="no fu" aria-hidden="true">02</span><h3 data-su style="--td:.1s">The Physical World</h3><p data-su style="--td:.2s">Physical AI and Compute Infrastructure</p></article>
+    <article class="sx-card" style="grid-column:5;grid-row:1"><span class="no fu" aria-hidden="true">01.</span><h3 data-su style="--td:.1s">AI</h3></article>
+    <article class="sx-card" style="grid-column:2;grid-row:2"><span class="no fu" aria-hidden="true">02</span><h3 data-su style="--td:.1s">Physical AI</h3></article>
     <div class="sx-img" style="grid-column:3;grid-row:2"><div class="rv" data-src="img/v7/sx-physical.jpg"></div></div>
-    <article class="sx-card" style="grid-column:4;grid-row:2"><span class="no fu" aria-hidden="true">03</span><h3 data-su style="--td:.1s">Beyond Earth</h3><p data-su style="--td:.2s">Aerospace</p></article>
+    <article class="sx-card" style="grid-column:4;grid-row:2"><span class="no fu" aria-hidden="true">03</span><h3 data-su style="--td:.1s">Space</h3></article>
     <div class="sx-img" style="grid-column:5;grid-row:2"><div class="rv" data-src="img/v7/sx-space.jpg"></div></div>
-    <article class="sx-card" style="grid-column:1;grid-row:3"><span class="no fu" aria-hidden="true">04</span><h3 data-su style="--td:.1s">Security</h3><p data-su style="--td:.2s">Defense</p></article>
+    <article class="sx-card" style="grid-column:1;grid-row:3"><span class="no fu" aria-hidden="true">04</span><h3 data-su style="--td:.1s">Security</h3></article>
     <div class="sx-img" style="grid-column:2;grid-row:3"><div class="rv" data-src="img/v7/sx-defense.jpg"></div></div>
-    <article class="sx-card" style="grid-column:3;grid-row:3"><span class="no fu" aria-hidden="true">05</span><h3 data-su style="--td:.1s">Power</h3><p data-su style="--td:.2s">Next generation energy</p></article>
+    <article class="sx-card" style="grid-column:3;grid-row:3"><span class="no fu" aria-hidden="true">05</span><h3 data-su style="--td:.1s">Compute<br>&amp; Energy</h3></article>
     <div class="sx-img" style="grid-column:4;grid-row:3"><div class="rv" data-src="img/v7/sx-power.jpg"></div></div>
-    <article class="sx-card" style="grid-column:5;grid-row:3"><span class="no fu" aria-hidden="true">06</span><h3 data-su style="--td:.1s">Capital</h3><p data-su style="--td:.2s">Financial Technology</p></article>
+    <article class="sx-card" style="grid-column:5;grid-row:3"><span class="no fu" aria-hidden="true">06</span><h3 data-su style="--td:.1s">Fintech</h3></article>
   </div>
 </section>
 
-<!-- 6 INSIGHTS (Figma 571:296) -->
+<!-- 7 INSIGHTS (Figma 571:296) -->
 <section class="ins" id="insights" aria-labelledby="ins-h">
   <div class="ins-in">
     <div class="ins-head">
@@ -493,6 +580,7 @@ h1,h2,h3,p{margin:0}
       </ol>
     </div>
   </section>
+  <span class="ft-mark" aria-hidden="true">OPEN DOORS PARTNERS</span>
 </footer>
 
 <script>
@@ -503,30 +591,30 @@ h1,h2,h3,p{margin:0}
   // name, logo file (img/logos), logo height in strip (px), logo height in tile (px), sector, one-line description (from the homepage wireframe)
   var CO=[
     // client copy (2026-12-10): 24 companies in five categories, in their order. logo null = no logo file yet → name set as a wordmark
-    ['Valar Atomics','valar-ink',22,30,'Compute and Power','Builds small gas-cooled nuclear reactors designed to sit beside the data centers and factories they power.'],
-    ['Crusoe','crusoe',22,30,'Compute and Power','Develops, builds and runs large AI data center campuses, sourcing the power itself and selling computing from them.'],
-    ['Cerebras','cerebras',32,44,'Compute and Power','Makes AI processors the size of a whole silicon wafer and sells fast inference on them, mostly as a cloud service.'],
-    ['Lambda','lambda-ink',22,30,'Compute and Power','Rents Nvidia GPU computing to AI developers and labs from data centers it operates.'],
-    ['Databricks','databricks',19,26,'Intelligence','Sells the cloud platform where companies store and analyse their data and build AI applications and agents on it.'],
-    ['Anthropic','new/anthropic.svg',0,12,'Intelligence','Makes Claude, the AI that engineers pick up first and businesses then roll out across their teams, buying it directly or through the cloud they already use.'],
-    ['OpenAI','openai',22,30,'Intelligence','Makes ChatGPT and the GPT models behind it, sold to consumers by subscription and to businesses by seat and by usage.'],
-    ['Perplexity','perplexity',24,33,'Intelligence','Runs an AI answer engine with cited sources, the Comet browser, and Computer, an agent that carries out research and tasks.'],
-    ['Replit','new/replit.svg',0,26,'Intelligence','Lets anyone build, host and run software in a browser by describing it to an AI agent.'],
-    ['Higgsfield','new/higgsfield.svg',0,20,'Intelligence','Runs a subscription platform where brands and agencies make video and images using many AI models in one place.'],
-    ['Mercor','new/mercor.svg',0,22,'Intelligence','Runs an AI-screened network of experts across 300+ fields who produce and grade the hardest training data for the leading AI labs.'],
-    ['ZaiNar','new/zainar.png',0,24,'Physical AI','Makes software that lets existing 5G and Wi-Fi networks locate people and machines to under a meter, indoors and out.'],
-    ['Prometheus','new/prometheus.svg',0,12,'Physical AI','Builds AI that designs and simulates physical products before they are made, co-led by Jeff Bezos and Vik Bajaj.'],
-    ['Atoms','new/atoms.svg',0,14,'Physical AI','Builds automation for mining, food and transport, starting with software that drives the haul trucks a site already owns.','deep'],
-    ['Apptronik','new/apptronik.svg',0,9,'Physical AI','Builds Apollo, a humanoid robot for warehouses and factories, and works with Google DeepMind on the AI that runs it.'],
-    ['Foundation Robotics','new/foundation.png',0,34,'Physical AI','Builds the Phantom humanoid robot for heavy industrial and defense work.','inv'],
-    ['SpaceX','spacex',13,18,'Frontier and Security','Launches reusable rockets, runs the Starlink satellite network and builds AI, with each business drawing on the others.'],
-    ['Impulse Space','new/impulse.svg',0,15,'Frontier and Security','Builds space vehicles that carry satellites from where a rocket drops them to the higher orbits where they work.','ink'],
-    ['Astranis','new/astranis.svg',0,17,'Frontier and Security','Builds and operates small satellites in geostationary orbit, each one dedicated to a single customer or country.','ink'],
-    ['Anduril','anduril',15,22,'Frontier and Security','Builds autonomous aircraft, missiles and sensors for the military, with the Lattice software that runs them, in factories it funds itself.'],
-    ['Hadrian','new/hadrian.svg',0,14,'Frontier and Security','Builds AI-powered, fully automated factories that make precision parts for aerospace and defense.'],
-    ['Kalshi','kalshi',17,24,'New Financial Rails','Runs a CFTC-regulated exchange where people and institutions trade contracts on real-world events, from sports and politics to commodities.'],
-    ['Mercury','new/mercury.svg',0,25,'New Financial Rails','Provides banking and finance software to startups and small companies through partner banks, while it seeks a bank charter of its own.'],
-    ['Aven','new/aven.svg',0,24,'New Financial Rails','Issues credit cards secured on the cardholder\'s home equity, built to cost homeowners less interest than an unsecured card.']
+    ['Valar Atomics','valar-ink',22,30,'Compute and Energy','Builds small gas-cooled nuclear reactors designed to sit beside the data centers and factories they power.'],
+    ['Crusoe','crusoe',22,30,'Compute and Energy','Develops, builds and runs large AI data center campuses, sourcing the power itself and selling computing from them.'],
+    ['Cerebras','cerebras',32,44,'Compute and Energy','Makes AI processors the size of a whole silicon wafer and sells fast inference on them, mostly as a cloud service.'],
+    ['Lambda','lambda-ink',22,30,'Compute and Energy','Rents Nvidia GPU computing to AI developers and labs from data centers it operates.'],
+    ['Databricks','databricks',19,26,'AI','Sells the cloud platform where companies store and analyse their data and build AI applications and agents on it.'],
+    ['Anthropic','new/anthropic.svg',11,12,'AI','Makes Claude, the AI that engineers pick up first and businesses then roll out across their teams, buying it directly or through the cloud they already use.'],
+    ['OpenAI','openai',22,30,'AI','Makes ChatGPT and the GPT models behind it, sold to consumers by subscription and to businesses by seat and by usage.'],
+    ['Perplexity','perplexity',24,33,'AI','Runs an AI answer engine with cited sources, the Comet browser, and Computer, an agent that carries out research and tasks.'],
+    ['Replit','new/replit.svg',20,26,'AI','Lets anyone build, host and run software in a browser by describing it to an AI agent.'],
+    ['Higgsfield','new/higgsfield.svg',17,20,'AI','Runs a subscription platform where brands and agencies make video and images using many AI models in one place.'],
+    ['Mercor','new/mercor.svg',17,22,'AI','Runs an AI-screened network of experts across 300+ fields who produce and grade the hardest training data for the leading AI labs.'],
+    ['ZaiNar','new/zainar.png',18,24,'Physical AI','Makes software that lets existing 5G and Wi-Fi networks locate people and machines to under a meter, indoors and out.'],
+    ['Prometheus','new/prometheus.svg',11,12,'Physical AI','Builds AI that designs and simulates physical products before they are made, co-led by Jeff Bezos and Vik Bajaj.'],
+    ['Atoms','new/atoms.svg',12,14,'Physical AI','Builds automation for mining, food and transport, starting with software that drives the haul trucks a site already owns.','deep'],
+    ['Apptronik','new/apptronik.svg',10,9,'Physical AI','Builds Apollo, a humanoid robot for warehouses and factories, and works with Google DeepMind on the AI that runs it.'],
+    ['Foundation Robotics','new/foundation.png',35,34,'Physical AI','Builds the Phantom humanoid robot for heavy industrial and defense work.','inv'],
+    ['SpaceX','spacex',13,18,'Space','Launches reusable rockets, runs the Starlink satellite network and builds AI, with each business drawing on the others.'],
+    ['Impulse Space','new/impulse.svg',15,15,'Space','Builds space vehicles that carry satellites from where a rocket drops them to the higher orbits where they work.','ink'],
+    ['Astranis','new/astranis.svg',17,17,'Space','Builds and operates small satellites in geostationary orbit, each one dedicated to a single customer or country.','ink'],
+    ['Anduril','anduril',15,22,'Security','Builds autonomous aircraft, missiles and sensors for the military, with the Lattice software that runs them, in factories it funds itself.'],
+    ['Hadrian','new/hadrian.svg',11,14,'Security','Builds AI-powered, fully automated factories that make precision parts for aerospace and defense.'],
+    ['Kalshi','kalshi',17,24,'Fintech','Runs a CFTC-regulated exchange where people and institutions trade contracts on real-world events, from sports and politics to commodities.'],
+    ['Mercury','new/mercury.svg',20,25,'Fintech','Provides banking and finance software to startups and small companies through partner banks, while it seeks a bank charter of its own.'],
+    ['Aven','new/aven.svg',18,24,'Fintech','Issues credit cards secured on the cardholder\'s home equity, built to cost homeowners less interest than an unsecured card.']
   ];
   function byName(n){for(var i=0;i<CO.length;i++)if(CO[i][0]===n)return CO[i];}
   function logo(c,h,alt){
@@ -535,24 +623,24 @@ h1,h2,h3,p{margin:0}
   }
 
   /* ---------- hero: progress lines = video chapters; each chapter is an industry ---------- */
-  // [label, companies, start s, end s, playback speed] — times are in video/hero-banner-v6.mp4 (61.7s, AI core scene added 2026-12-22).
-  // Speeds are set so that no sector plays longer than 8 seconds.
+  // [label, companies, start s, end s, playback speed] — times are in video/hero-banner-v8.mp4 (61.7s, AI core scene added 2026-12-22).
+  // Speeds are set so that no sector plays longer than 8 seconds. Companies match the portfolio's sectors; Space + Security split "Frontier and Security".
   var IND=[
     ['Space',['SpaceX','Impulse Space','Astranis'],7,21.6,1.85],
-    ['AI',['OpenAI','Databricks','Perplexity','Cerebras','Lambda'],21.6,26.5,1],
-    ['Physical AI',['ZaiNar','Apptronik','Foundation Robotics'],26.5,34.7,1.05],
-    ['Compute and energy',['Crusoe','Valar Atomics'],34.7,46.7,1.55],
+    ['AI',['OpenAI','Anthropic','Databricks','Perplexity','Replit','Higgsfield','Mercor'],21.6,26.5,1],
+    ['Physical AI',['ZaiNar','Prometheus','Atoms','Apptronik','Foundation Robotics'],26.5,34.7,1.05],
+    ['Compute and energy',['Crusoe','Valar Atomics','Cerebras','Lambda'],34.7,46.7,1.55],
     ['Security',['Anduril','Hadrian'],46.7,53.7,1],
-    ['Fintech',['Kalshi'],53.7,999,1.02]   // runs to the end of the video
+    ['Fintech',['Kalshi','Mercury','Aven'],53.7,999,1.02]   // runs to the end of the video
   ];
-  var CAP=[0,1,1,2,3,4]; // caption shown for each chapter: AI and Physical AI use the same one
+  var CAP=[0,1,2,3,4,5]; // caption shown for each chapter, in chapter order
   var pl=document.getElementById('plines'),strip=document.getElementById('strip'),segs=[],fills=[],sets=[];
   IND.forEach(function(ind,k){
     var b=document.createElement('button');b.className='seg';b.type='button';
     b.innerHTML='<span class="trk"><span class="fill"></span></span><span class="lbl">'+esc(ind[0])+'</span>';
     b.setAttribute('aria-label',ind[0]+': show portfolio companies');
     pl.appendChild(b);segs.push(b);fills.push(b.querySelector('.fill'));
-    var ul=document.createElement('ul');ul.className='lg-set';ul.setAttribute('aria-label',ind[0]+' companies');
+    var ul=document.createElement('ul');ul.className='lg-set'+(ind[1].length>5?' many':'');ul.setAttribute('aria-label',ind[0]+' companies');
     ul.innerHTML=ind[1].map(function(n,i){var c=byName(n);return '<li style="--i:'+i+'">'+logo(c,c[2],true)+'</li>';}).join('');
     strip.appendChild(ul);sets.push(ul);
   });
@@ -608,8 +696,8 @@ h1,h2,h3,p{margin:0}
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,function once(){if(v.paused)play();removeEventListener(ev,once);},{passive:true});});
 
   /* ---------- portfolio: logo tiles + sector filter ---------- */
-  // same order as the hero video chapters: AI, Physical AI, Energy, Fintech; Frontier and Security has no chapter, so it goes last
-  var SECTORS=['All','Intelligence','Physical AI','Compute and Power','New Financial Rails','Frontier and Security'];
+  // same six sectors and order as the hero and the portfolio page
+  var SECTORS=['All','Space','AI','Physical AI','Compute and Energy','Security','Fintech'];
   var MARKS=['spacex','openai','databricks','perplexity','cerebras','lambda','crusoe','valar','anduril']; // symbol files in img/logos/marks
   var grid=document.getElementById('pfGrid'),pills=document.getElementById('pills'),tiles=[];
   CO.forEach(function(c){
@@ -639,11 +727,12 @@ h1,h2,h3,p{margin:0}
   /* ---------- portfolio side reel: one looping set of frames per sector ---------- */
   // swap any entry for a .gif or .mp4 of that industry when the footage is ready
   var REEL={
-    'Compute and Power':['video/pf/compute.mp4'], // Pexels 35977437 "Futuristic circuit board with central processor", 720p (free Pexels licence)
-    'Intelligence':['video/pf/intelligence.mp4'], // Pixabay 159939 "Robot, artificial intelligence" (free Pixabay licence)
+    'Space':['video/pf/aerospace.mp4'], // Pexels 36312116, 720p (free Pexels licence)
+    'AI':['video/pf/intelligence.mp4'], // Pixabay 159939 "Robot, artificial intelligence" (free Pixabay licence)
     'Physical AI':['video/pf/physical-ai.mp4'], // Pexels 8328042 "Man and a woman looking at a robot", 720p (free Pexels licence)
-    'Frontier and Security':['video/pf/aerospace.mp4'], // Pexels 36312116, 720p (free Pexels licence); defense clip removed 2026-12-11
-    'New Financial Rails':['video/pf/fintech.mp4'] // supplied by the client (720×1280 portrait, 42s)
+    'Compute and Energy':['video/pf/compute.mp4'], // Pexels 35977437 "Futuristic circuit board with central processor", 720p (free Pexels licence)
+    'Security':['img/v7/sx-defense.jpg'], // still image; the defense clip was removed 2026-12-11
+    'Fintech':['video/pf/fintech.mp4'] // supplied by the client (720x1280 portrait, 42s)
   };
   REEL['All']=['video/pf/fintech.mp4','video/pf/intelligence.mp4','video/pf/aerospace.mp4','video/pf/compute.mp4','video/pf/physical-ai.mp4','img/lab.webp'];
   // crop focus for footage whose subject sits off-centre (the side panel is tall and narrow)
@@ -738,6 +827,15 @@ h1,h2,h3,p{margin:0}
     t.addEventListener('mouseleave',hideFounder);t.addEventListener('blur',hideFounder);
   });
 
+  /* ---------- footer wordmark: never wider than the footer's content, whichever font has loaded ---------- */
+  var mk=document.querySelector('.ft-mark');
+  function fitMark(){
+    mk.style.fontSize='';
+    var room=document.querySelector('.ft-top').clientWidth,w=mk.offsetWidth;
+    mk.style.fontSize=parseFloat(getComputedStyle(mk).fontSize)*room/w+'px';
+  }
+  fitMark();addEventListener('resize',fitMark);
+  if(document.fonts)document.fonts.ready.then(fitMark);
   /* ---------- image reveal: three Shift strips per photo, once decoded and in view ---------- */
   var rvs=[].slice.call(document.querySelectorAll('.rv'));
   rvs.forEach(function(t){
@@ -797,6 +895,27 @@ h1,h2,h3,p{margin:0}
   var h=m.parentNode,t=false;m.style.willChange='translate';
   function f(){t=false;var y=window.scrollY;if(y>h.offsetTop+h.offsetHeight)return;m.style.translate='0 '+(Math.max(0,y-h.offsetTop)*.35).toFixed(1)+'px';}
   addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f);}},{passive:true});f();})();
+</script>
+<script>
+/* mobile menu: opens and closes the full-screen panel */
+(function(){
+  var b=document.getElementById('menuBtn'),n=document.getElementById('mainNav'),r=document.documentElement,mq=matchMedia('(max-width:860px)');
+  function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  function isOpen(){return r.classList.contains('menu-open');}
+  b.addEventListener('click',function(){set(!isOpen());});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.querySelector('.hdr-logo').addEventListener('click',function(){set(false);});
+  addEventListener('keydown',function(e){
+    if(!isOpen())return;
+    if(e.key==='Escape'){set(false);b.focus();}
+    if(e.key==='Tab'){ // keep the keyboard inside the open menu
+      var f=[document.querySelector('.hdr-logo')].concat([].slice.call(n.querySelectorAll('a')),b),i=f.indexOf(document.activeElement);
+      e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+    }
+  });
+  mq.addEventListener('change',function(){if(!mq.matches)set(false);});
+  addEventListener('pageshow',function(e){if(e.persisted)set(false);}); // back button: page returns with the menu closed
+})();
 </script>
 </body>
 </html>

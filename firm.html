@@ -433,19 +433,41 @@ h1,h2,h3,p{margin:0}
   .f-staff{grid-template-columns:1fr}
   .f-sc{aspect-ratio:auto;min-height:180px}
 }
+/* ---------- mobile menu: icon button + full-screen panel, up to 860px (2026-12-23) ---------- */
+.menu-btn{display:none}
+@media (max-width:860px){
+  .menu-btn{all:unset;box-sizing:border-box;position:relative;z-index:2;display:block;width:44px;height:44px;margin-right:-10px;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+  .menu-btn:focus-visible{outline:2px solid var(--pblue);outline-offset:2px}
+  .menu-btn i{position:absolute;left:10px;right:10px;top:21px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
+  .menu-btn i:nth-child(1){transform:translateY(-4px)}
+  .menu-btn i:nth-child(2){transform:translateY(4px)}
+  .hdr-logo{position:relative;z-index:2}
+  body .hdr .nav{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;gap:0;margin:0;padding:112px var(--g) 40px;overflow-y:auto;background:var(--mid);color:#fff;font-size:32px;line-height:1.2;letter-spacing:-.02em;
+    opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
+  body .hdr .nav a{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  body .hdr .nav a::after{display:none}
+  body .hdr .nav a.on{color:var(--pblue)}
+  .menu-open{overflow:hidden}
+  .menu-open body .hdr{color:#fff;z-index:60}
+  .menu-open body .hdr .nav{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s}
+  .menu-open .hdr-logo img{filter:brightness(0) invert(1)}
+  .menu-open .menu-btn i:nth-child(1){transform:rotate(45deg)}
+  .menu-open .menu-btn i:nth-child(2){transform:rotate(-45deg)}
+}
 </style>
 </head>
 <body>
 
 <header class="hdr">
   <a href="index.html" class="hdr-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a>
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" id="mainNav" aria-label="Main">
     <a href="firm.html" class="on" aria-current="page">The Firm</a>
     <!-- <a href="index.html#sectors">The Future</a> hidden from the nav 2026-12-11 -->
     <a href="portfolio.html">Portfolio</a>
     <a href="insights.html">Insights</a>
     <a href="contact.html">Contact</a>
   </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><i></i><i></i></button>
 </header>
 
 <main id="top" class="fm">
@@ -653,6 +675,27 @@ h1,h2,h3,p{margin:0}
     it.addEventListener('mouseenter',function(){if(busy||!it.classList.contains('su-in'))return;busy=true;
       it.classList.add('redraw-0');void it.offsetWidth;it.classList.remove('redraw-0');it.classList.add('redraw');
       setTimeout(function(){it.classList.remove('redraw');busy=false;},1400);});});})();
+</script>
+<script>
+/* mobile menu: opens and closes the full-screen panel */
+(function(){
+  var b=document.getElementById('menuBtn'),n=document.getElementById('mainNav'),r=document.documentElement,mq=matchMedia('(max-width:860px)');
+  function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  function isOpen(){return r.classList.contains('menu-open');}
+  b.addEventListener('click',function(){set(!isOpen());});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.querySelector('.hdr-logo').addEventListener('click',function(){set(false);});
+  addEventListener('keydown',function(e){
+    if(!isOpen())return;
+    if(e.key==='Escape'){set(false);b.focus();}
+    if(e.key==='Tab'){ // keep the keyboard inside the open menu
+      var f=[document.querySelector('.hdr-logo')].concat([].slice.call(n.querySelectorAll('a')),b),i=f.indexOf(document.activeElement);
+      e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+    }
+  });
+  mq.addEventListener('change',function(){if(!mq.matches)set(false);});
+  addEventListener('pageshow',function(e){if(e.persisted)set(false);}); // back button: page returns with the menu closed
+})();
 </script>
 </body>
 </html>
