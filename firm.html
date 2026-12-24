@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The firm · Open Doors Partners</title>
-<meta name="description" content="Open Doors Partners: about the firm, thesis, vision and team (Figma node 124-9776).">
+<meta name="description" content="The future is being built right now, in private. Open Doors Partners backs the category leaders building it, from AI to space.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,100..1000&display=swap">
@@ -454,6 +454,66 @@ h1,h2,h3,p{margin:0}
   .menu-open .menu-btn i:nth-child(1){transform:rotate(45deg)}
   .menu-open .menu-btn i:nth-child(2){transform:rotate(-45deg)}
 }
+
+/* ================= FIRM PAGE UPDATE (Figma 593:2999, 2026-12-24) — these rules replace the older hero, about and team blocks above ================= */
+.f-hero{height:auto;min-height:clamp(620px,49.8vw,900px);overflow:visible;background:#000;padding:clamp(140px,10.6vw,190px) var(--g) clamp(110px,8vw,140px)}
+.f-hero::before,.f-hero::after{content:none} /* the picture already carries its own shading */
+.f-hero .pic{position:absolute;inset:0;overflow:hidden}
+.f-hero .pic img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform:scale(1.05);transition:transform 2.4s var(--ease)}
+.f-hero.in .pic img{transform:none}
+.f-hero .in-wrap{position:relative;left:auto;right:auto;top:auto}
+.f-hero h1 em{font-style:normal;color:#FBD78F}
+.f-hero hr{margin-top:clamp(32px,4.9vw,72px)}
+.f-hero .sub{margin-top:clamp(28px,5.1vw,74px);width:min(482px,100%);text-shadow:0 1px 14px rgba(0,0,0,.45)}
+@media (min-width:761px) and (max-width:1300px){.f-hero .sub{margin-top:68px}}
+.f-about{overflow:visible;padding:0 var(--g) clamp(64px,5.3vw,84px);background:url(img/v7/people-bg.jpg) no-repeat 50% -640px/max(198.3%,1500px) 1300px}
+.f-nums{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,320px));justify-content:center;gap:16px;margin:0}
+.f-nums>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:222px;margin-top:-53px;padding:28px 16px;text-align:center;background:#DEEDF4}
+.f-nums>div:nth-child(2){background:#F2FFF8}
+.f-nums>div:nth-child(3){background:#D8EFFD}
+.f-nums dd{margin:8px 0 0;font-size:16px;line-height:1.3;color:#4b5563}
+.f-nums dt{margin-top:16px;font-weight:500;font-size:17px;line-height:1.2;color:#000}
+.f-nums .n{margin:0;font-size:clamp(44px,4.45vw,64px);line-height:1;letter-spacing:-.03em;color:#000}
+.f-nums .n i{font-style:normal;font-size:.55em;letter-spacing:0}
+.f-items{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.5vw,50px);max-width:1320px;margin:clamp(72px,8.7vw,125px) auto 0}
+@media (min-width:1101px){.f-items{margin-left:auto}}
+.f-items>div,.f-items>div:hover{padding:0;background:none;border-radius:0}
+.f-items h2{margin-top:clamp(24px,2.9vw,42px);font-weight:500;font-size:22px;line-height:1.25;letter-spacing:-.01em;color:#000}
+.f-items p{margin-top:12px;font-size:18px;line-height:26px;letter-spacing:-.01em;text-wrap:pretty}
+.f-partners{gap:clamp(24px,4.86vw,70px);margin-top:clamp(48px,5.9vw,85px)}
+.f-pc .ph{aspect-ratio:625/491;background:linear-gradient(to bottom,#89AEC9 0%,#C9DBE5 50%,#F2F9F2 85%)}
+/* name bar that ends in the ODP mark */
+.f-bar{--bh:clamp(84px,7.4vw,107px);--w:linear-gradient(#EAF4EB,#EAF4EB);--cut:calc(var(--bh)*.815);height:var(--bh);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 var(--cut) 0 clamp(16px,1.67vw,24px);
+  background:var(--w) left top/calc(100% - var(--cut)) 100% no-repeat,
+    var(--w) right calc(var(--bh)*.5136) top/calc(var(--bh)*.2042) 100% no-repeat,
+    var(--w) right calc(var(--bh)*.2105) top/calc(var(--bh)*.2042) 33.4% no-repeat,
+    var(--w) right calc(var(--bh)*.2105) bottom/calc(var(--bh)*.2042) 33.4% no-repeat,
+    var(--w) right 0 center/calc(var(--bh)*.2105) 33.4% no-repeat}
+.f-bar h3,.f-all h3{margin:0;font-weight:400;font-size:clamp(24px,2.22vw,32px);line-height:1.15;color:#000}
+.f-bar span{font-weight:300;font-size:clamp(13px,1.11vw,16px);line-height:1.2;text-transform:uppercase;color:#121212}
+.f-all{margin:clamp(24px,2.3vw,33px) 0 0;background:#EAF4EB}
+.f-all .ph{position:relative;aspect-ratio:1320/500;overflow:hidden;background:#1c3a66}
+.f-all .rv{position:absolute;inset:0}
+.f-all figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 24px;min-height:99px;padding:20px clamp(16px,1.67vw,24px)}
+.f-all ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.f-all li{padding:7px 8px;border:1px solid var(--mid);font-size:15px;line-height:1.2;color:#000}
+@media (max-width:1100px){.f-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}}
+@media (max-width:480px){.f-exp-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .f-hero{min-height:0;padding:132px var(--g) 116px}
+  .f-hero h1{font-size:clamp(28px,9.1vw,60px);line-height:1.15}
+  .f-hero .pic img{object-position:64% 50%}
+  .f-nums{grid-template-columns:minmax(0,1fr);gap:12px}
+  .f-nums>div{min-height:168px;margin-top:0}
+  .f-nums>div:first-child{margin-top:-53px}
+  .f-items{grid-template-columns:minmax(0,1fr);gap:40px}
+  .f-items h2{margin-top:20px}
+  .f-all{margin-left:calc(-1*var(--g));margin-right:calc(-1*var(--g))}
+  .f-exp-grid>*{aspect-ratio:auto;min-height:clamp(150px,42vw,260px)}
+  .f-ec h3{margin-top:24px}
+  .f-ec p{padding-top:16px}
+  .f-all figcaption{flex-direction:column;align-items:flex-start;padding:22px var(--g) 26px}
+}
 </style>
 </head>
 <body>
@@ -471,34 +531,28 @@ h1,h2,h3,p{margin:0}
 </header>
 
 <main id="top" class="fm">
-<!-- 1 HERO (photo supplied by the client, 2026-12-10) -->
+<!-- 1 HERO: Figma 593:2999 (2026-12-24) -->
 <section class="f-hero" id="fHero" aria-labelledby="f-h1">
-  <img src="img/v7/firm-hero-amber.webp" alt="" data-plx>
+  <div class="pic"><img src="img/v7/firm-hero-sunset.webp" alt="" width="2204" height="1097" data-plx></div>
   <div class="in-wrap">
-    <h1 id="f-h1" data-su style="--td:.2s">Backing the foundations<br>of the future.</h1>
+    <h1 id="f-h1" data-su style="--td:.2s">The future is being built<br><em>right now</em>, in private</h1>
     <hr>
-    <p class="sub" data-su style="--td:.5s">We back the private companies that the next generation of AI, energy, space, defense and finance is being built on.</p>
+    <p class="sub" data-su style="--td:.5s">We back the category leaders building it, from AI to space, and we’re proud of every one of them</p>
   </div>
 </section>
 
-<!-- 2 ABOUT AND THESIS -->
-<section class="f-about" aria-labelledby="f-about-h">
-  <div class="f-grid">
-    <p data-su class="eb">About and thesis</p>
-    <div>
-      <h2 data-su style="--td:.08s" id="f-about-h">The foundations are being<br>built in private.</h2>
-      <div class="f-items">
-        <div class="fu" style="--td:0s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="1" cx="20" cy="20" r="16"/><path pathLength="1" d="M4 20h32M20 4c5 5 7 10 7 16s-2 11-7 16M20 4c-5 5-7 10-7 16s2 11 7 16"/></svg><p>We invest in late-stage private companies building the next generation of AI, physical AI, compute infrastructure, aerospace, defense, energy and financial technology.</p></div>
-        <div class="fu" style="--td:.1s"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M6 14h12M6 14v20h20V22"/><path pathLength="1" d="M17 23l17-17M24 6h10v10"/></svg><p>These industries are increasingly interconnected. AI needs compute, compute needs power, and emerging technologies are reshaping how governments and businesses operate.</p></div>
-        <div class="fu" style="--td:.2s"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M14 28c0-4-6-7-6-14a12 12 0 0 1 24 0c0 7-6 10-6 14z"/><path pathLength="1" d="M15 33h10M17 37h6"/></svg><p>We identify enduring value, test every investment hypothesis against evidence and direct capital towards businesses building what comes next. We pass on most opportunities.</p></div>
-        <div class="fu" style="--td:.3s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="1" cx="15" cy="13" r="6"/><path pathLength="1" d="M4 34c0-7 5-12 11-12s11 5 11 12"/><circle pathLength="1" cx="28" cy="15" r="5"/><path pathLength="1" d="M26 23c6 0 10 4 10 11"/></svg><p>Our partners invested through the internet's rise, bringing decades of investment experience and relationships across Silicon Valley.</p></div>
-      </div>
-    </div>
-  </div>
-  <div class="f-stats">
-    <div class="f-stat fu"><div class="card"><p class="eb">Companies</p><b>22</b></div><span class="mk" aria-hidden="true"></span></div>
-    <div class="f-stat fu" style="--td:.08s"><div class="card"><p class="eb">Stage</p><b class="sm">Growth -<br>Late Stage</b></div><span class="mk" aria-hidden="true"></span></div>
-    <div class="f-stat fu" style="--td:.16s"><div class="card"><p class="eb">Sectors</p><b>6</b></div></div>
+<!-- 2 NUMBERS AND PRINCIPLES -->
+<section class="f-about" aria-label="The firm in numbers, and how we work">
+  <dl class="f-nums">
+    <div class="fu"><dd class="n"><i>~</i>$200M</dd><dt>Invested</dt><dd>Since February 2025</dd></div>
+    <div class="fu" style="--td:.08s"><dd class="n">22</dd><dt>Portfolio Companies</dt><dd>Across 6 sectors</dd></div>
+    <div class="fu" style="--td:.16s"><dd class="n">$400M<i>+</i></dd><dt>Assets under management</dt><dd>As of December 2026</dd></div>
+  </dl>
+  <div class="f-items">
+    <div class="fu" style="--td:0.0s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="1" cx="20" cy="20" r="16"/><path pathLength="1" d="M4 20h32M20 4c5 5 7 10 7 16s-2 11-7 16M20 4c-5 5-7 10-7 16s2 11 7 16"/></svg><h2>Connected by Design</h2><p>AI runs on compute, and compute runs on power. We invest across the chain, and in the industries it’s remaking.</p></div>
+    <div class="fu" style="--td:0.1s"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M6 14h12M6 14v20h20V22"/><path pathLength="1" d="M17 23l17-17M24 6h10v10"/></svg><h2>Selective by Habit</h2><p>We test every thesis against the evidence, and we pass on most deals.</p></div>
+    <div class="fu" style="--td:0.2s"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M14 28c0-4-6-7-6-14a12 12 0 0 1 24 0c0 7-6 10-6 14z"/><path pathLength="1" d="M15 33h10M17 37h6"/></svg><h2>Built on Experience</h2><p>Decades of investing and operating, with deep relationships across Silicon Valley.</p></div>
+    <div class="fu" style="--td:0.3s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="1" cx="15" cy="13" r="6"/><path pathLength="1" d="M4 34c0-7 5-12 11-12s11 5 11 12"/><circle pathLength="1" cx="28" cy="15" r="5"/><path pathLength="1" d="M26 23c6 0 10 4 10 11"/></svg><h2>Opening Doors</h2><p>We build the relationships that get our investors into category-defining private companies.</p></div>
   </div>
 </section>
 
@@ -517,25 +571,14 @@ h1,h2,h3,p{margin:0}
   </div>
   <div class="f-partners">
     <article class="f-pc"><div class="ph"><div class="rv" data-src="img/v7/pramod-cut.png" data-alt="Pramod Dabir"></div></div>
-      <div class="meta"><div><h3>Pramod Dabir</h3><span class="role">Managing Partner</span></div><a href="index.html#team">View profile</a></div></article>
-    <article class="f-pc"><div class="ph"><div class="rv" data-src="img/v7/ravi-cut.png" data-alt="Ravi Chiruvolu" style="--d:.15s"></div></div>
-      <div class="meta"><div><h3>Ravi Chiruvolu</h3><span class="role">Managing Partner</span></div><a href="index.html#team">View profile</a></div></article>
+      <div class="f-bar"><h3>Pramod Dabir</h3><span>Managing Partner</span></div></article>
+    <article class="f-pc"><div class="ph"><div class="rv" data-src="img/v7/ravi-sweater.webp" data-alt="Ravi Chiruvolu" style="--d:.15s"></div></div>
+      <div class="f-bar"><h3>Ravi Chiruvolu</h3><span>Managing Partner</span></div></article>
   </div>
-  <ul class="f-staff" id="fStaff">
-      <li class="f-sc fu" data-dept="Marketing and Communications" style="--td:0.00s"><div class="ph"><div class="rv" data-src="img/team/kavya-komna.png" data-alt="Kavya Komna"></div></div><h3>Kavya Komna</h3><span class="role">Marketing &amp; Communications</span></li>
-      <li class="f-sc fu" data-dept="Engineering" style="--td:0.06s"><div class="ph"><div class="rv" data-src="img/team/sai-bhargav-chevuru.png" data-alt="Sai Bhargav Chevuru"></div></div><h3>Sai Bhargav Chevuru</h3><span class="role">Engineering</span></li>
-      <li class="f-sc fu" data-dept="Marketing and Communications" style="--td:0.12s"><div class="ph"><div class="rv" data-src="img/team/deepika-kukkala.png" data-alt="Deepika Kukkala"></div></div><h3>Deepika Kukkala</h3><span class="role">Marketing &amp; Communications</span></li>
-      <li class="f-sc fu" data-dept="Operations" style="--td:0.18s"><div class="ph"><div class="rv" data-src="img/team/nidhi-vichare.png" data-alt="Nidhi Vichare"></div></div><h3>Nidhi Vichare</h3><span class="role">Operations</span></li>
-      <li class="f-sc fu" data-dept="Partnerships" style="--td:0.00s"><div class="ph"><div class="rv" data-src="img/team/srinjoy-ghosh.png" data-alt="Srinjoy Ghosh"></div></div><h3>Srinjoy Ghosh</h3><span class="role">Partnerships</span></li>
-      <li class="f-sc fu" data-dept="Founders Office" style="--td:0.06s"><div class="ph"><div class="rv" data-src="img/team/chethan-yelma.png" data-alt="Chethan Yelma"></div></div><h3>Chethan Yelma</h3><span class="role">Founder&rsquo;s Office</span></li>
-      <li class="f-sc fu" data-dept="Operations" style="--td:0.12s"><div class="ph"><div class="rv" data-src="img/team/subhan-sheikh.png" data-alt="Subhan Sheikh"></div></div><h3>Subhan Sheikh</h3><span class="role">Operations</span></li>
-      <li class="f-sc fu" data-dept="Engineering" style="--td:0.18s"><div class="ph"><div class="rv" data-src="img/team/manish-rasgania.png" data-alt="Manish Rasgania"></div></div><h3>Manish Rasgania</h3><span class="role">Engineering</span></li>
-      <li class="f-sc fu" data-dept="HR" style="--td:0.00s"><div class="ph"><div class="rv" data-src="img/team/venkat-battula.png" data-alt="Venkat Battula"></div></div><h3>Venkat Battula</h3><span class="role">HR</span></li>
-      <li class="f-sc fu" data-dept="Accounts" style="--td:0.06s"><div class="ph"><div class="rv" data-src="img/team/rohith-surabhi.png" data-alt="Rohith Kumar Surabhi"></div></div><h3>Rohith Kumar Surabhi</h3><span class="role">Accounts</span></li>
-      <li class="f-sc fu" data-dept="Investor Partnerships" style="--td:0.12s"><div class="ph"><div class="rv" data-src="img/team/vardhan-kale.png" data-alt="Vardhan Kale"></div></div><h3>Vardhan Kale</h3><span class="role">Investor Partnerships</span></li>
-      <li class="f-sc fu" data-dept="Finance" style="--td:0.18s"><div class="ph"><div class="rv" data-src="img/team/varun-bathina.png" data-alt="Varun Bathina"></div></div><h3>Varun Bathina</h3><span class="role">Finance</span></li>
-      <li class="f-sc fu" data-dept="Finance" style="--td:0.00s"><div class="ph"><div class="rv" data-src="img/team/prashant-polipaka.png" data-alt="Prashant Polipaka"></div></div><h3>Prashant Polipaka</h3><span class="role">Finance</span></li>
-  </ul>
+  <figure class="f-all">
+    <div class="ph"><div class="rv" data-src="img/v7/firm-team.webp" data-alt="The Open Doors Partners team standing together outside the office"></div></div>
+    <figcaption><h3>Our team</h3><ul><li>Investor Relations</li><li>Operations</li><li>Partnerships</li><li>Engineering</li><li>Finance</li></ul></figcaption>
+  </figure>
 </section>
 
 <!-- 5 EXPERTISE -->
@@ -545,12 +588,12 @@ h1,h2,h3,p{margin:0}
   <div class="f-exp-grid">
     <article class="f-ec fu"><span class="no">01</span><h3>Operators, not only investors</h3><p>The partners have built and run companies, from NASA space robotics to a team scaled past 400 people.</p></article>
     <article class="f-ec fu" style="--td:.06s"><span class="no">02</span><h3>A full cycle behind them.</h3><p>Thirty years of investing and company building, from the internet era to AI.</p></article>
-    <div class="f-ei"><div class="rv" data-src="img/orbit.webp" style="--d:.1s"></div></div>
+    <div class="f-ei"><div class="rv" data-src="img/v7/firm-blackhole.webp" style="--d:.1s"></div></div>
     <article class="f-ec fu" style="--td:.18s"><span class="no">03</span><h3>Tests before conviction.</h3><p>Every company is held to four questions: the size of the market, the strength of the moat, the record of the team, the price at entry. Most do not pass.</p></article>
     <div class="f-ei"><div class="rv" data-src="img/aurora.webp"></div></div>
     <article class="f-ec fu" style="--td:.06s"><span class="no">04</span><h3>A narrow mandate.</h3><p>Six sectors, studied continuously. What we learn, we publish.</p></article>
     <article class="f-ec fu" style="--td:.12s"><span class="no">05</span><h3>Institutional process.</h3><p>Dedicated teams across operations, engineering, finance, partnerships and investor relations carry every closing and every report.</p></article>
-    <div class="f-ei"><div class="rv" data-src="img/v7/sx-space.jpg" style="--d:.15s"></div></div>
+    <div class="f-ei"><div class="rv" data-src="img/v7/firm-fighters.webp" style="--d:.15s"></div></div>
   </div>
 </section>
 </main>
@@ -629,7 +672,8 @@ h1,h2,h3,p{margin:0}
     [].forEach.call(el.childNodes,function(n){
       if(n.nodeType===1&&n.tagName==='BR'){out.push('<br>');return;} // keep deliberate line breaks
       var em=n.nodeType===1&&n.tagName==='EM';
-      (n.textContent||'').split(/\s+/).forEach(function(w){if(w)out.push(em?'<em>'+esc(w)+'</em>':esc(w));});
+      var tx=n.textContent||'',glue=n.nodeType===3&&/^[^\s]/.test(tx)&&n.previousSibling&&n.previousSibling.tagName==='EM'; // punctuation right after an <em> stays attached to it
+      tx.split(/\s+/).forEach(function(w){if(!w)return;if(glue){out[out.length-1]+=esc(w);glue=false;return;}out.push(em?'<em>'+esc(w)+'</em>':esc(w));});
     });
     return out;
   }
