@@ -489,7 +489,7 @@ body .hdr,body .hdr .nav{color:var(--mid)}  /* light hero, so the header turns d
 (function(){
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
   var CO=[
-    // client copy (2026-12-10): 24 companies in six sectors, in their order. logo null = no logo file yet → name set as a wordmark
+    // client copy (2026-12-10): 23 companies in six sectors, in their order. logo null = no logo file yet → name set as a wordmark
     ['Valar Atomics','valar-ink',22,30,'Compute and Energy','Builds small gas-cooled nuclear reactors designed to sit beside the data centers and factories they power.'],
     ['Crusoe','crusoe',22,30,'Compute and Energy','Develops, builds and runs large AI data center campuses, sourcing the power itself and selling computing from them.'],
     ['Cerebras','cerebras',32,44,'Compute and Energy','Makes AI processors the size of a whole silicon wafer and sells fast inference on them, mostly as a cloud service.'],
@@ -500,7 +500,6 @@ body .hdr,body .hdr .nav{color:var(--mid)}  /* light hero, so the header turns d
     ['Perplexity','perplexity',24,33,'AI','Runs an AI answer engine with cited sources, the Comet browser, and Computer, an agent that carries out research and tasks.'],
     ['Replit','new/replit.svg',0,26,'AI','Lets anyone build, host and run software in a browser by describing it to an AI agent.'],
     ['Higgsfield','new/higgsfield.svg',0,20,'AI','Runs a subscription platform where brands and agencies make video and images using many AI models in one place.'],
-    ['Mercor','new/mercor.svg',0,22,'AI','Runs an AI-screened network of experts across 300+ fields who produce and grade the hardest training data for the leading AI labs.'],
     ['ZaiNar','new/zainar.png',0,24,'Physical AI','Makes software that lets existing 5G and Wi-Fi networks locate people and machines to under a meter, indoors and out.'],
     ['Prometheus','new/prometheus.svg',0,12,'Physical AI','Builds AI that designs and simulates physical products before they are made, co-led by Jeff Bezos and Vik Bajaj.'],
     ['Atoms','new/atoms.svg',0,14,'Physical AI','Builds automation for mining, food and transport, starting with software that drives the haul trucks a site already owns.','deep'],
@@ -515,7 +514,7 @@ body .hdr,body .hdr .nav{color:var(--mid)}  /* light hero, so the header turns d
     ['Mercury','new/mercury.svg',0,25,'Fintech','Provides banking and finance software to startups and small companies through partner banks, while it seeks a bank charter of its own.'],
     ['Aven','new/aven.svg',0,24,'Fintech','Issues credit cards secured on the cardholder\'s home equity, built to cost homeowners less interest than an unsecured card.']
   ];
-  var ART={"Valar Atomics": "v7/valar-nuclear.jpg", "Crusoe": "v7/crusoe-servers.jpg", "Cerebras": "v7/cerebras-chip.jpg", "Lambda": "city-lights.webp", "Databricks": "v7/databricks-racks.jpg", "Anthropic": "v7/anthropic-binary.webp", "OpenAI": "v7/sx-intel.jpg", "Perplexity": "v7/perplexity-orb.jpg", "Replit": "v7/replit-eye.jpg", "Higgsfield": "aurora.webp", "Mercor": "lab.webp", "ZaiNar": "earth-night.webp", "Prometheus": "poster2.webp", "Atoms": "about-horizon.webp", "Apptronik": "v7/sx-physical.jpg", "Foundation Robotics": "gripper.webp", "SpaceX": "launch.webp", "Impulse Space": "orbit.webp", "Astranis": "poster1.webp", "Anduril": "v7/sx-defense.jpg", "Hadrian": "v7/sx-space.jpg", "Kalshi": "v7/kalshi-discs.jpg", "Mercury": "v7/mercury-coin.webp", "Aven": "v7/aven-card.jpg"};
+  var ART={"Valar Atomics": "v7/valar-nuclear.jpg", "Crusoe": "v7/crusoe-servers.jpg", "Cerebras": "v7/cerebras-chip.jpg", "Lambda": "city-lights.webp", "Databricks": "v7/databricks-racks.jpg", "Anthropic": "v7/anthropic-binary.webp", "OpenAI": "v7/sx-intel.jpg", "Perplexity": "v7/perplexity-orb.jpg", "Replit": "v7/replit-eye.jpg", "Higgsfield": "aurora.webp", "ZaiNar": "earth-night.webp", "Prometheus": "poster2.webp", "Atoms": "about-horizon.webp", "Apptronik": "v7/sx-physical.jpg", "Foundation Robotics": "gripper.webp", "SpaceX": "launch.webp", "Impulse Space": "orbit.webp", "Astranis": "poster1.webp", "Anduril": "v7/sx-defense.jpg", "Hadrian": "v7/sx-space.jpg", "Kalshi": "v7/kalshi-discs.jpg", "Mercury": "v7/mercury-coin.webp", "Aven": "v7/aven-card.jpg"};
   var CATS=['Space','AI','Physical AI','Compute and Energy','Security','Fintech']; // same six sectors and order as the homepage hero
   function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   function logo(c){

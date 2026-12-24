@@ -445,16 +445,16 @@ h1,h2,h3,p{margin:0}
     </video>
     <div class="hv-text">
       <div class="hv-a" id="hvA">
-        <h1 class="h1" id="h1" data-su data-hold style="--td:.3s">Open Doors Partners backs the systems the future depends on</h1>
+        <h1 class="h1" id="h1" data-su data-hold style="--td:.3s">Open Doors Partners backs the systems the future depends on.</h1>
         <p class="hero-sub" data-su data-hold style="--td:.6s">Every bottleneck is an opening. We find the companies breaking through.</p>
       </div>
       <!-- captions in chapter order, one per chapter (see CAP in the script) -->
-      <p class="hv-b" id="hvB" data-su data-hold>Space becomes an economy, not merely a destination.</p>
+      <p class="hv-b" id="hvB" data-su data-hold>Space becomes an economy, not just a destination.</p>
       <p class="hv-b" data-su data-hold>Software learns to reason, and everything gets rewired.</p>
-      <p class="hv-b" data-su data-hold>Intelligence gets a body and the physical world becomes programmable.</p>
-      <p class="hv-b" data-su data-hold>The bottleneck shifts from chips to power and energy becomes the race that matters.</p>
-      <p class="hv-b" data-su data-hold>Defence goes autonomous and seeing first becomes the advantage.</p>
-      <p class="hv-b" data-su data-hold>Money becomes software and capital moves at internet speed.</p>
+      <p class="hv-b" data-su data-hold>Intelligence gets a body, and the physical world becomes programmable.</p>
+      <p class="hv-b" data-su data-hold>The bottleneck shifts from chips to power, and energy becomes the race that matters.</p>
+      <p class="hv-b" data-su data-hold>Defense goes autonomous and seeing first becomes the advantage.</p>
+      <p class="hv-b" data-su data-hold>Money becomes software, and capital moves at internet speed.</p>
     </div>
     <div class="plines fu" style="--td:.6s" id="plines" role="group" aria-label="Industries"><!-- built by the script --></div>
   </div>
@@ -590,7 +590,7 @@ h1,h2,h3,p{margin:0}
   /* portfolio companies (names, sectors and lines from the client's portfolio reference) */
   // name, logo file (img/logos), logo height in strip (px), logo height in tile (px), sector, one-line description (from the homepage wireframe)
   var CO=[
-    // client copy (2026-12-10): 24 companies in five categories, in their order. logo null = no logo file yet → name set as a wordmark
+    // client copy (2026-12-10): 23 companies in five categories, in their order. logo null = no logo file yet → name set as a wordmark
     ['Valar Atomics','valar-ink',22,30,'Compute and Energy','Builds small gas-cooled nuclear reactors designed to sit beside the data centers and factories they power.'],
     ['Crusoe','crusoe',22,30,'Compute and Energy','Develops, builds and runs large AI data center campuses, sourcing the power itself and selling computing from them.'],
     ['Cerebras','cerebras',32,44,'Compute and Energy','Makes AI processors the size of a whole silicon wafer and sells fast inference on them, mostly as a cloud service.'],
@@ -601,7 +601,6 @@ h1,h2,h3,p{margin:0}
     ['Perplexity','perplexity',24,33,'AI','Runs an AI answer engine with cited sources, the Comet browser, and Computer, an agent that carries out research and tasks.'],
     ['Replit','new/replit.svg',20,26,'AI','Lets anyone build, host and run software in a browser by describing it to an AI agent.'],
     ['Higgsfield','new/higgsfield.svg',17,20,'AI','Runs a subscription platform where brands and agencies make video and images using many AI models in one place.'],
-    ['Mercor','new/mercor.svg',17,22,'AI','Runs an AI-screened network of experts across 300+ fields who produce and grade the hardest training data for the leading AI labs.'],
     ['ZaiNar','new/zainar.png',18,24,'Physical AI','Makes software that lets existing 5G and Wi-Fi networks locate people and machines to under a meter, indoors and out.'],
     ['Prometheus','new/prometheus.svg',11,12,'Physical AI','Builds AI that designs and simulates physical products before they are made, co-led by Jeff Bezos and Vik Bajaj.'],
     ['Atoms','new/atoms.svg',12,14,'Physical AI','Builds automation for mining, food and transport, starting with software that drives the haul trucks a site already owns.','deep'],
@@ -627,7 +626,7 @@ h1,h2,h3,p{margin:0}
   // Speeds are set so that no sector plays longer than 8 seconds. Companies match the portfolio's sectors; Space + Security split "Frontier and Security".
   var IND=[
     ['Space',['SpaceX','Impulse Space','Astranis'],7,21.6,1.85],
-    ['AI',['OpenAI','Anthropic','Databricks','Perplexity','Replit','Higgsfield','Mercor'],21.6,26.5,1],
+    ['AI',['OpenAI','Anthropic','Databricks','Perplexity','Replit','Higgsfield'],21.6,26.5,1],
     ['Physical AI',['ZaiNar','Prometheus','Atoms','Apptronik','Foundation Robotics'],26.5,34.7,1.05],
     ['Compute and energy',['Crusoe','Valar Atomics','Cerebras','Lambda'],34.7,46.7,1.55],
     ['Security',['Anduril','Hadrian'],46.7,53.7,1],
@@ -646,14 +645,14 @@ h1,h2,h3,p{margin:0}
   });
   var tag=document.createElement('span');tag.className='strip-tag';strip.appendChild(tag);
 
-  var v=document.getElementById('heroVid'),cur=-1;
+  var v=document.getElementById('heroVid'),cur=-2;
   function setActive(k){
     if(k===cur)return;cur=k;
     segs.forEach(function(s,i){if(i===k)s.setAttribute('aria-current','true');else s.removeAttribute('aria-current');});
     sets.forEach(function(s,i){s.classList.toggle('on',i===k);s.setAttribute('aria-hidden',i===k?'false':'true');});
-    tag.textContent=IND[k][0]+' · '+IND[k][1].length+(IND[k][1].length>1?' companies':' company');
+    tag.textContent=k<0?'':IND[k][0]+' · '+IND[k][1].length+(IND[k][1].length>1?' companies':' company');
   }
-  setActive(0);
+  setActive(-1); // the strip stays blank while the opening heading is up, also each time the video loops
   segs.forEach(function(s,k){s.addEventListener('click',function(){
     if(v.duration)v.currentTime=IND[k][2]+.05;
     setActive(k);tick(true);
@@ -682,8 +681,8 @@ h1,h2,h3,p{margin:0}
       fills[i].style.transform='scaleX('+Math.max(0,Math.min(1,(ct-a)/(b-a)))+')';
       if(ct>=a)ch=i;
     }
-    var rate=ch>-1?IND[ch][4]:1;if(v.playbackRate!==rate)v.playbackRate=rate; // per-chapter speed (see IND)
-    if(ch>-1)setActive(ch);
+    var rate=ch>-1?IND[ch][4]:1.4;if(v.playbackRate!==rate)v.playbackRate=rate; // per-chapter speed (see IND); the 7s intro footage plays at 1.4x = 5s on screen
+    setActive(ch);
     setPhase(ch>-1?1+CAP[ch]:0); // heading over the Earth intro, then the chapter's caption
     if(once!==true)requestAnimationFrame(tick);
   }
@@ -784,7 +783,6 @@ h1,h2,h3,p{margin:0}
     'Perplexity':['Aravind Srinivas','Co-founder & CEO','aravind-srinivas','TechCrunch, CC BY 2.0','50% 25%'],
     'Replit':['Amjad Masad','Co-founder & CEO','amjad-masad','Bloomberg (supplied by the client)','50% 25%'],
     'Higgsfield':['Alex Mashrabov','Founder & CEO','alex-mashrabov','Rashi Shrivastava, CC BY 4.0','50% 35%'],
-    'Mercor':['Brendan Foody','Co-founder & CEO','brendan-foody','Forbes (supplied by the client)','50% 25%'],
     'ZaiNar':['Daniel Jacker','Co-founder & CEO','daniel-jacker','supplied by the client (low-res, 400×400); name from the file name, confirm','44% 35%'],
     'Prometheus':['Jeff Bezos','Co-CEO','jeff-bezos','U.S. Department of War, public domain','50% 30%'],
     'Atoms':['Darpan Munjal','Founder & CEO','darpan-munjal','Entrepreneur (supplied by the client); name from the file name, confirm','45% 20%'],
