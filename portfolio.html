@@ -234,13 +234,14 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- footer ---------- */
 .ft{background:#000;color:#fff;padding:64px 80px 120px}
-.ft-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.25)}
-.ft-logo img{width:165px;height:auto;margin-top:22px}
-.ft-right{display:flex;gap:0;align-items:flex-start}
-.ft-nav,.ft-legal{list-style:none;margin:0;padding:0}
-.ft-nav{display:flex;flex-direction:column;gap:24px;font-size:16px;width:183px}
-.ft-legal{display:flex;flex-direction:column;gap:20px;font-size:14px;color:rgba(255,255,255,.7);width:211px}
-.ft-nav a:hover,.ft-legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ft-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.25)}
+.ft-logo img{width:165px;height:auto;margin-top:9px}
+.ft-brand{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:36px}
+.ft-nav{display:grid;grid-template-columns:repeat(5,auto);column-gap:clamp(28px,4.2vw,72px);row-gap:36px}
+@media (max-width:1000px){.ft-nav{grid-template-columns:repeat(3,auto)}}
+.ft-nav h2{margin:0 0 18px;font-weight:400;font-size:14px;line-height:20px;color:rgba(255,255,255,.62)}
+.ft-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:22px}
+.ft-nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .ft-contact{display:inline-flex;align-items:center;justify-content:center;width:117px;height:49px;background:#eee;color:#000;font-size:16px;transition:background .25s}
 .ft-contact:hover{background:#fff}
 .ft-disc{padding-top:32px}
@@ -309,7 +310,8 @@ h1,h2,h3,p{margin:0}
   .about{min-height:0}
   .strip-tag{display:none}
   .ft-top{flex-direction:column}
-  .ft-right{flex-wrap:wrap;gap:32px}
+  .ft-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+  .ft-brand{gap:24px}
   .ft-cols{grid-template-columns:1fr;gap:14px}
 }
 @media (max-width:560px){
@@ -456,12 +458,14 @@ body .hdr,body .hdr .nav{color:var(--mid)}  /* light hero, so the header turns d
 
 <footer class="ft" id="contact">
   <div class="ft-top">
-    <a href="index.html" class="ft-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a>
-    <div class="ft-right">
-      <nav aria-label="Footer"><ul class="ft-nav"><li><a href="index.html">Home</a></li><li><a href="firm.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#sectors">Sectors</a></li><li><a href="insights.html">Insights</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
-      <ul class="ft-legal" aria-label="Legal"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#disclosures">Disclosures</a></li></ul>
-      <a href="contact.html" class="ft-contact">Contact</a>
-    </div>
+    <div class="ft-brand"><a href="index.html" class="ft-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a><a href="contact.html" class="ft-contact">Contact</a></div>
+    <nav class="ft-nav" aria-label="Footer">
+      <div><h2 id="fh-firm">Firm</h2><ul aria-labelledby="fh-firm"><li><a href="index.html">Home</a></li><li><a href="firm.html">About</a></li><li><a href="firm.html#ravi-chiruvolu">Ravi Chiruvolu</a></li><li><a href="firm.html#pramod-dabir">Pramod Dabir</a></li><li><a href="firm.html#our-team">Our team</a></li></ul></div>
+      <div><h2 id="fh-sectors">Sectors</h2><ul aria-labelledby="fh-sectors"><li><a href="portfolio.html#sector-ai">AI</a></li><li><a href="portfolio.html#sector-physical-ai">Physical AI</a></li><li><a href="portfolio.html#sector-space">Space</a></li><li><a href="portfolio.html#sector-security">Security</a></li><li><a href="portfolio.html#sector-compute-and-energy">Compute and Energy</a></li><li><a href="portfolio.html#sector-fintech">Fintech</a></li></ul></div>
+      <div><h2 id="fh-portfolio">Portfolio</h2><ul aria-labelledby="fh-portfolio"><li><a href="portfolio.html" aria-current="page">All companies</a></li><li><a href="portfolio.html#spacex">SpaceX</a></li><li><a href="portfolio.html#openai">OpenAI</a></li><li><a href="portfolio.html#anthropic">Anthropic</a></li><li><a href="portfolio.html#databricks">Databricks</a></li></ul></div>
+      <div><h2 id="fh-resources">Resources</h2><ul aria-labelledby="fh-resources"><li><a href="insights.html">Insights</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h2 id="fh-legal">Legal</h2><ul aria-labelledby="fh-legal"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#disclosures">Disclosures</a></li></ul></div>
+    </nav>
   </div>
   <section class="ft-disc" id="disclosures" aria-labelledby="disc-h">
     <h2 id="disc-h">Important Disclosures</h2>
@@ -546,25 +550,39 @@ body .hdr,body .hdr .nav{color:var(--mid)}  /* light hero, so the header turns d
     st.textContent=shown+(shown===1?' company':' companies')+(cat!=='All'?' in '+cat:'')+(t?' matching “'+t+'”':'');
   }
   if(q)q.addEventListener('input',apply);
+  function setCat(b){cat=b.dataset.k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed',x===b);});apply();}
   tabs.addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;
-    cat=b.dataset.k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed',x===b);});
-    b.scrollIntoView({block:'nearest',inline:'nearest'});apply();
+    setCat(b);
+    b.scrollIntoView({block:'nearest',inline:'nearest'});
     var top=document.getElementById('companies').getBoundingClientRect().top+scrollY-bar.offsetHeight;
     if(scrollY>top)scrollTo({top:top,behavior:'instant'});});
   apply();
 
-  // arriving from a homepage "Read more" link: highlight that company
-  if(location.hash.length>1){var tg=document.getElementById(location.hash.slice(1));
-    if(tg&&tg.classList.contains('v2c')){tg.classList.add('su-in','flash');var go=function(){tg.scrollIntoView({block:'center',behavior:'instant'});};go();addEventListener('load',go,{once:true});setTimeout(function(){tg.classList.remove('flash');},2600);}}
+  // arriving from a link: #spacex highlights that company, #sector-ai opens that sector (footer links)
+  function fromHash(){
+    var h=location.hash.slice(1),go;if(!h)return;
+    if(h.indexOf('sector-')===0){
+      var b=[].filter.call(tabs.children,function(x){return slug(x.dataset.k)===h.slice(7);})[0];if(!b)return;
+      setCat(b);go=function(){scrollTo({top:document.getElementById('companies').getBoundingClientRect().top+scrollY-bar.offsetHeight,behavior:'instant'});};
+    }else{
+      var tg=document.getElementById(h);if(!tg||!tg.classList.contains('v2c'))return;
+      if(tg.hidden){if(q)q.value='';setCat(tabs.children[0]);}
+      tg.classList.add('su-in','flash');setTimeout(function(){tg.classList.remove('flash');},2600);
+      go=function(){tg.scrollIntoView({block:'center',behavior:'instant'});};
+    }
+    go();if(document.readyState!=='complete')addEventListener('load',go,{once:true});
+  }
+  fromHash();addEventListener('hashchange',fromHash);
   /* ---------- footer wordmark: always as wide as the footer's content, whichever font has loaded ---------- */
   var mk=document.querySelector('.ft-mark');
   function fitMark(){
-    mk.style.fontSize='';
-    var room=document.querySelector('.ft-top').clientWidth,w=mk.offsetWidth;
-    mk.style.fontSize=parseFloat(getComputedStyle(mk).fontSize)*room/w+'px';
+    var room=document.querySelector('.ft-top').clientWidth;
+    mk.style.fontSize='100px';
+    /* letter shapes change a little with size, so measure and correct a few times */
+    for(var i=0;i<4;i++)mk.style.fontSize=parseFloat(mk.style.fontSize)*room/mk.getBoundingClientRect().width+'px';
   }
-  fitMark();addEventListener('resize',fitMark);
-  if(document.fonts)document.fonts.ready.then(fitMark);
+  fitMark();addEventListener('resize',fitMark);addEventListener('load',fitMark);
+  if(document.fonts){document.fonts.ready.then(fitMark);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fitMark);}
   /* ---------- image reveal: three Shift strips per photo, once decoded and in view ---------- */
   var rvs=[].slice.call(document.querySelectorAll('.rv'));
   rvs.forEach(function(t){

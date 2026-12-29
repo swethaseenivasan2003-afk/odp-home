@@ -234,13 +234,14 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- footer ---------- */
 .ft{background:#000;color:#fff;padding:64px 80px 120px}
-.ft-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.25)}
-.ft-logo img{width:165px;height:auto;margin-top:22px}
-.ft-right{display:flex;gap:0;align-items:flex-start}
-.ft-nav,.ft-legal{list-style:none;margin:0;padding:0}
-.ft-nav{display:flex;flex-direction:column;gap:24px;font-size:16px;width:183px}
-.ft-legal{display:flex;flex-direction:column;gap:20px;font-size:14px;color:rgba(255,255,255,.7);width:211px}
-.ft-nav a:hover,.ft-legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ft-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.25)}
+.ft-logo img{width:165px;height:auto;margin-top:9px}
+.ft-brand{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:36px}
+.ft-nav{display:grid;grid-template-columns:repeat(5,auto);column-gap:clamp(28px,4.2vw,72px);row-gap:36px}
+@media (max-width:1000px){.ft-nav{grid-template-columns:repeat(3,auto)}}
+.ft-nav h2{margin:0 0 18px;font-weight:400;font-size:14px;line-height:20px;color:rgba(255,255,255,.62)}
+.ft-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:22px}
+.ft-nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .ft-contact{display:inline-flex;align-items:center;justify-content:center;width:117px;height:49px;background:#eee;color:#000;font-size:16px;transition:background .25s}
 .ft-contact:hover{background:#fff}
 .ft-disc{padding-top:32px}
@@ -309,7 +310,8 @@ h1,h2,h3,p{margin:0}
   .about{min-height:0}
   .strip-tag{display:none}
   .ft-top{flex-direction:column}
-  .ft-right{flex-wrap:wrap;gap:32px}
+  .ft-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+  .ft-brand{gap:24px}
   .ft-cols{grid-template-columns:1fr;gap:14px}
 }
 @media (max-width:560px){
@@ -417,8 +419,6 @@ h1,h2,h3,p{margin:0}
 .f-ec p{margin-top:auto;font-size:clamp(13px,1.04vw,15px);line-height:1.45;color:rgba(255,255,255,.85)}
 .f-ei .rv{position:absolute;inset:0}
 /* big wordmark at the foot of the footer, edge to edge between the footer margins */
-.ft-mark{display:block;margin:clamp(40px,5vw,72px) 0 calc(clamp(60px,15.75vw,227px) * -.26);font-weight:300;font-size:clamp(60px,15.75vw,227px);line-height:.9;letter-spacing:-.02em;white-space:nowrap;
-  background:linear-gradient(to bottom,#4a6580 0%,#22313f 55%,#000 100%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 @media (max-width:1100px){
   .f-grid{grid-template-columns:1fr;gap:20px}
   .f-team-h{grid-template-columns:1fr}
@@ -456,7 +456,7 @@ h1,h2,h3,p{margin:0}
 }
 
 /* ================= FIRM PAGE UPDATE (Figma 593:2999, 2026-12-24) — these rules replace the older hero, about and team blocks above ================= */
-.f-hero{height:auto;min-height:clamp(620px,49.8vw,900px);overflow:visible;background:#000;padding:clamp(140px,10.6vw,190px) var(--g) clamp(110px,8vw,140px)}
+.f-hero{height:auto;min-height:max(600px,100vh);min-height:max(600px,100svh);overflow:visible;background:#000;padding:clamp(130px,21vh,300px) var(--g) 110px} /* picture fills one full screen */
 .f-hero::before,.f-hero::after{content:none} /* the picture already carries its own shading */
 .f-hero .pic{position:absolute;inset:0;overflow:hidden}
 .f-hero .pic img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform:scale(1.05);transition:transform 2.4s var(--ease)}
@@ -466,21 +466,28 @@ h1,h2,h3,p{margin:0}
 .f-hero hr{margin-top:clamp(32px,4.9vw,72px)}
 .f-hero .sub{margin-top:clamp(28px,5.1vw,74px);width:min(482px,100%);text-shadow:0 1px 14px rgba(0,0,0,.45)}
 @media (min-width:761px) and (max-width:1300px){.f-hero .sub{margin-top:68px}}
+/* wide screens: the small text always sits on the water, just below the horizon */
+@media (min-width:861px) and (min-aspect-ratio:6/5){
+  .f-hero{padding:0}
+  .f-hero .in-wrap{position:absolute;inset:0;padding:clamp(130px,21vh,300px) var(--g) 0}
+  .f-hero .sub{position:absolute;right:var(--g);top:66%;margin:0}
+}
 .f-about{overflow:visible;padding:0 var(--g) clamp(64px,5.3vw,84px);background:url(img/v7/people-bg.jpg) no-repeat 50% -640px/max(198.3%,1500px) 1300px}
 .f-nums{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,320px));justify-content:center;gap:16px;margin:0}
-.f-nums>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:222px;margin-top:-53px;padding:28px 16px;text-align:center;background:#DEEDF4}
-.f-nums>div:nth-child(2){background:#F2FFF8}
-.f-nums>div:nth-child(3){background:#D8EFFD}
-.f-nums dd{margin:8px 0 0;font-size:16px;line-height:1.3;color:#4b5563}
-.f-nums dt{margin-top:16px;font-weight:500;font-size:17px;line-height:1.2;color:#000}
+.f-nums>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:222px;margin-top:-40px;padding:28px 16px;text-align:center;background:#FEDDAC;color:#000} /* colours from Figma 593:3274 */
+.f-nums>div:nth-child(2){background:#DEFFF0}
+.f-nums dd{margin:8px 0 0;font-size:16px;line-height:1.3;color:rgba(18,18,18,.6)}
+.f-nums dt{margin-top:16px;font-weight:500;font-size:17px;line-height:1.2;color:#121212}
 .f-nums .n{margin:0;font-size:clamp(44px,4.45vw,64px);line-height:1;letter-spacing:-.03em;color:#000}
 .f-nums .n i{font-style:normal;font-size:.55em;letter-spacing:0}
+.f-nums .n .pl{font-size:1em}
 .f-items{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.5vw,50px);max-width:1320px;margin:clamp(72px,8.7vw,125px) auto 0}
 @media (min-width:1101px){.f-items{margin-left:auto}}
 .f-items>div,.f-items>div:hover{padding:0;background:none;border-radius:0}
 .f-items h2{margin-top:clamp(24px,2.9vw,42px);font-weight:500;font-size:22px;line-height:1.25;letter-spacing:-.01em;color:#000}
 .f-items p{margin-top:12px;font-size:18px;line-height:26px;letter-spacing:-.01em;text-wrap:pretty}
 .f-partners{gap:clamp(24px,4.86vw,70px);margin-top:clamp(48px,5.9vw,85px)}
+.f-pc,.f-all{scroll-margin-top:32px}
 .f-pc .ph{aspect-ratio:625/491;background:linear-gradient(to bottom,#89AEC9 0%,#C9DBE5 50%,#F2F9F2 85%)}
 /* name bar that ends in the ODP mark */
 .f-bar{--bh:clamp(84px,7.4vw,107px);--w:linear-gradient(#EAF4EB,#EAF4EB);--cut:calc(var(--bh)*.815);height:var(--bh);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 var(--cut) 0 clamp(16px,1.67vw,24px);
@@ -500,12 +507,12 @@ h1,h2,h3,p{margin:0}
 @media (max-width:1100px){.f-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}}
 @media (max-width:480px){.f-exp-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
-  .f-hero{min-height:0;padding:132px var(--g) 116px}
+  .f-hero{padding:132px var(--g) 116px}
   .f-hero h1{font-size:clamp(28px,9.1vw,60px);line-height:1.15}
   .f-hero .pic img{object-position:64% 50%}
   .f-nums{grid-template-columns:minmax(0,1fr);gap:12px}
   .f-nums>div{min-height:168px;margin-top:0}
-  .f-nums>div:first-child{margin-top:-53px}
+  .f-nums>div:first-child{margin-top:-24px}
   .f-items{grid-template-columns:minmax(0,1fr);gap:40px}
   .f-items h2{margin-top:20px}
   .f-all{margin-left:calc(-1*var(--g));margin-right:calc(-1*var(--g))}
@@ -514,6 +521,26 @@ h1,h2,h3,p{margin:0}
   .f-ec p{padding-top:16px}
   .f-all figcaption{flex-direction:column;align-items:flex-start;padding:22px var(--g) 26px}
 }
+.ft{overflow:hidden}
+.ft-mark{display:block;width:max-content;margin-top:72px;font-weight:300;font-size:min(8.505vw,122.47px);line-height:1.134;letter-spacing:-.0252em;white-space:nowrap;background:linear-gradient(to bottom,#4a6580,#22313f 55%,#000);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+/* partner cards: the whole card is a link to that partner's page; on hover the ODP cut-out fills in, so the name bar becomes a full rectangle, and "View profile" appears */
+.f-pc{position:relative}
+.f-pc .f-bar::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--bh)*.815 + 1px);height:var(--bh);background:#EAF4EB;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.f-pc a.go{margin:-8px 0 0;padding:0;border:0;font-size:16px;line-height:1.2;color:#121212}
+.f-pc a.go>i{position:absolute;right:calc(var(--bh)*.815 + clamp(12px,1.4vw,20px));bottom:0;height:var(--bh);z-index:1;display:flex;align-items:center;gap:12px;font-style:normal;transition:transform .5s var(--ease)}
+.f-pc a.go::after{content:"";position:absolute;inset:0;z-index:3}
+.f-pc a.go b{font-weight:400;opacity:0;transform:translateX(12px);transition:opacity .3s ease,transform .45s var(--ease)}
+.f-pc a.go svg{flex:none;width:24px;height:24px;color:var(--orange);opacity:0;transition:opacity .3s ease}
+.f-pc:focus-within{outline:2px solid var(--orange);outline-offset:4px}
+.f-pc:not(:has(a:focus-visible)){outline:0}
+@media (hover:hover){
+  .f-pc:hover .f-bar::after{transform:none}
+  .f-pc:hover a.go>i{transform:translateX(calc(var(--bh)*.815))}
+  .f-pc:hover a.go b{opacity:1;transform:none}
+  .f-pc:hover a.go svg{opacity:1}
+}
+.f-pc:has(a:focus-visible) .f-bar::after,.f-pc:has(a:focus-visible) a.go :is(b,svg){opacity:1;transform:none}
+.f-pc:has(a:focus-visible) a.go>i{transform:translateX(calc(var(--bh)*.815))}
 </style>
 </head>
 <body>
@@ -546,7 +573,7 @@ h1,h2,h3,p{margin:0}
   <dl class="f-nums">
     <div class="fu"><dd class="n"><i>~</i>$200M</dd><dt>Invested</dt><dd>Since February 2025</dd></div>
     <div class="fu" style="--td:.08s"><dd class="n">22</dd><dt>Portfolio Companies</dt><dd>Across 6 sectors</dd></div>
-    <div class="fu" style="--td:.16s"><dd class="n">$400M<i>+</i></dd><dt>Assets under management</dt><dd>As of December 2026</dd></div>
+    <div class="fu" style="--td:.16s"><dd class="n">$400M<i class="pl">+</i></dd><dt>Assets under management</dt><dd>As of December 2026</dd></div>
   </dl>
   <div class="f-items">
     <div class="fu" style="--td:0.0s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="1" cx="20" cy="20" r="16"/><path pathLength="1" d="M4 20h32M20 4c5 5 7 10 7 16s-2 11-7 16M20 4c-5 5-7 10-7 16s2 11 7 16"/></svg><h2>Connected by Design</h2><p>AI runs on compute, and compute runs on power. We invest across the chain, and in the industries it’s remaking.</p></div>
@@ -570,12 +597,12 @@ h1,h2,h3,p{margin:0}
     <p data-su style="--td:.2s">Two Managing Partners lead every investment decision. A dedicated team runs operations, engineering, finance, partnerships and investor relations behind them.</p>
   </div>
   <div class="f-partners">
-    <article class="f-pc"><div class="ph"><div class="rv" data-src="img/v7/pramod-cut.png" data-alt="Pramod Dabir"></div></div>
-      <div class="f-bar"><h3>Pramod Dabir</h3><span>Managing Partner</span></div></article>
-    <article class="f-pc"><div class="ph"><div class="rv" data-src="img/v7/ravi-sweater.webp" data-alt="Ravi Chiruvolu" style="--d:.15s"></div></div>
-      <div class="f-bar"><h3>Ravi Chiruvolu</h3><span>Managing Partner</span></div></article>
+    <article class="f-pc" id="pramod-dabir"><div class="ph"><div class="rv" data-src="img/v7/pramod-cut.png" data-alt="Pramod Dabir"></div></div>
+      <div class="f-bar"><h3>Pramod Dabir</h3><span>Managing Partner</span><a class="go" href="#pramod-dabir" aria-label="View Pramod Dabir’s profile"><i><b>View profile</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></i></a></div><!-- when the partner page exists, change this link to pramod-dabir.html --></article>
+    <article class="f-pc" id="ravi-chiruvolu"><div class="ph"><div class="rv" data-src="img/v7/ravi-portrait.webp" data-alt="Ravi Chiruvolu" style="--d:.15s"></div></div>
+      <div class="f-bar"><h3>Ravi Chiruvolu</h3><span>Managing Partner</span><a class="go" href="#ravi-chiruvolu" aria-label="View Ravi Chiruvolu’s profile"><i><b>View profile</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></i></a></div><!-- when the partner page exists, change this link to ravi-chiruvolu.html --></article>
   </div>
-  <figure class="f-all">
+  <figure class="f-all" id="our-team">
     <div class="ph"><div class="rv" data-src="img/v7/firm-team.webp" data-alt="The Open Doors Partners team standing together outside the office"></div></div>
     <figcaption><h3>Our team</h3><ul><li>Investor Relations</li><li>Operations</li><li>Partnerships</li><li>Engineering</li><li>Finance</li></ul></figcaption>
   </figure>
@@ -600,12 +627,14 @@ h1,h2,h3,p{margin:0}
 
 <footer class="ft" id="contact">
   <div class="ft-top">
-    <a href="index.html" class="ft-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a>
-    <div class="ft-right">
-      <nav aria-label="Footer"><ul class="ft-nav"><li><a href="index.html">Home</a></li><li><a href="firm.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#sectors">Sectors</a></li><li><a href="insights.html">Insights</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
-      <ul class="ft-legal" aria-label="Legal"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#disclosures">Disclosures</a></li></ul>
-      <a href="contact.html" class="ft-contact">Contact</a>
-    </div>
+    <div class="ft-brand"><a href="index.html" class="ft-logo" aria-label="Open Doors Partners, home"><img src="img/odp-lockup.svg" alt="Open Doors Partners"></a><a href="contact.html" class="ft-contact">Contact</a></div>
+    <nav class="ft-nav" aria-label="Footer">
+      <div><h2 id="fh-firm">Firm</h2><ul aria-labelledby="fh-firm"><li><a href="index.html">Home</a></li><li><a href="firm.html" aria-current="page">About</a></li><li><a href="firm.html#ravi-chiruvolu">Ravi Chiruvolu</a></li><li><a href="firm.html#pramod-dabir">Pramod Dabir</a></li><li><a href="firm.html#our-team">Our team</a></li></ul></div>
+      <div><h2 id="fh-sectors">Sectors</h2><ul aria-labelledby="fh-sectors"><li><a href="portfolio.html#sector-ai">AI</a></li><li><a href="portfolio.html#sector-physical-ai">Physical AI</a></li><li><a href="portfolio.html#sector-space">Space</a></li><li><a href="portfolio.html#sector-security">Security</a></li><li><a href="portfolio.html#sector-compute-and-energy">Compute and Energy</a></li><li><a href="portfolio.html#sector-fintech">Fintech</a></li></ul></div>
+      <div><h2 id="fh-portfolio">Portfolio</h2><ul aria-labelledby="fh-portfolio"><li><a href="portfolio.html">All companies</a></li><li><a href="portfolio.html#spacex">SpaceX</a></li><li><a href="portfolio.html#openai">OpenAI</a></li><li><a href="portfolio.html#anthropic">Anthropic</a></li><li><a href="portfolio.html#databricks">Databricks</a></li></ul></div>
+      <div><h2 id="fh-resources">Resources</h2><ul aria-labelledby="fh-resources"><li><a href="insights.html">Insights</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h2 id="fh-legal">Legal</h2><ul aria-labelledby="fh-legal"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#disclosures">Disclosures</a></li></ul></div>
+    </nav>
   </div>
   <section class="ft-disc" id="disclosures" aria-labelledby="disc-h">
     <h2 id="disc-h">Important Disclosures</h2>
@@ -626,7 +655,7 @@ h1,h2,h3,p{margin:0}
       </ol>
     </div>
   </section>
-  <span class="ft-mark" aria-hidden="true">OPEN DOORS</span>
+  <span class="ft-mark" aria-hidden="true">OPEN DOORS PARTNERS</span>
 </footer>
 
 <script>
@@ -739,6 +768,20 @@ h1,h2,h3,p{margin:0}
   });
   mq.addEventListener('change',function(){if(!mq.matches)set(false);});
   addEventListener('pageshow',function(e){if(e.persisted)set(false);}); // back button: page returns with the menu closed
+})();
+</script>
+<script>
+/* footer wordmark: always as wide as the footer's content */
+(function(){
+  var mk=document.querySelector('.ft-mark');
+  function fitMark(){
+    var room=document.querySelector('.ft-top').clientWidth;
+    mk.style.fontSize='100px';
+    /* letter shapes change a little with size, so measure and correct a few times */
+    for(var i=0;i<4;i++)mk.style.fontSize=parseFloat(mk.style.fontSize)*room/mk.getBoundingClientRect().width+'px';
+  }
+  fitMark();addEventListener('resize',fitMark);addEventListener('load',fitMark);
+  if(document.fonts){document.fonts.ready.then(fitMark);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fitMark);}
 })();
 </script>
 </body>
